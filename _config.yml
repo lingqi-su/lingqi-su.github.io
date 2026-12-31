@@ -13,8 +13,8 @@ url: "https://lingqi-su.github.io"
 baseurl: ""
 repository: "lingqi-su/lingqi-su.github.io"
 
-locale: en
-lang: en
+locale: zh-CN
+lang: zh
 timezone: Asia/Shanghai
 
 # Build settings
@@ -52,6 +52,7 @@ defaults:
       type: publications
     values:
       layout: paper
+      lang: zh
   - scope:
       path: ""
       type: pages

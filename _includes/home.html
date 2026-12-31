@@ -1,4 +1,4 @@
-{% assign lang = page.lang | default: 'en' %}
+{% assign lang = page.lang | default: site.lang %}
 {% assign t = site.data.i18n[lang] %}
 {% assign prefix = t.prefix %}
 {% assign p = site.data.profile %}

@@ -100,7 +100,7 @@ jobs:
           done
           python -m pip install PyYAML
           python scripts/localize.py
-          git add _publications _pages/zh/publication _pages/de/publication
+          git add _publications _pages/en/publication _pages/de/publication _pages/zh/publication
           if git diff --cached --quiet; then
             echo "Nothing new to propose."
             exit 0

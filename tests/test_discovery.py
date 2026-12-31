@@ -53,9 +53,12 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(paper["year"], 2025)
         self.assertEqual(str(paper["date"]), "2024-11-08")
         self.assertEqual(paper["doi"], self.doi)
-        for lang in ("zh", "de"):
+        for lang in ("en", "de", "zh"):
             entry = self.folder.parent / "_pages" / lang / "publication" / (path.stem + ".html")
-            self.assertIn(paper["permalink"], entry.read_text(encoding="utf-8"))
+            meta = yaml.safe_load(entry.read_text(encoding="utf-8").split("---")[1])
+            self.assertEqual(meta["original"], paper["permalink"])
+            self.assertEqual(meta["permalink"], "/" + lang + paper["permalink"])
+            self.assertEqual(meta["layout"], "legacy-zh" if lang == "zh" else "paper")
         self.assertEqual(sync.main(["--apply"]), 0)
         self.assertEqual(path.read_text(encoding="utf-8"), original)
         self.assertEqual(len(list(self.folder.iterdir())), 1)

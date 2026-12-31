@@ -1,19 +1,19 @@
 # Lingqi Su · 苏灵奇
 
-**[Academic website](https://lingqi-su.github.io/) · [中文主页](https://lingqi-su.github.io/zh/) · [Deutsche Website](https://lingqi-su.github.io/de/)**
-
-Assistant Professor, Sino-German College of Applied Sciences, Tongji University
+**[中文主页](https://lingqi-su.github.io/) · [English](https://lingqi-su.github.io/en/) · [Deutsche Website](https://lingqi-su.github.io/de/)**
 
 同济大学中德工程学院助理教授
 
+Assistant Professor, Sino-German College of Applied Sciences, Tongji University
+
 My research focuses on the planning and operation of energy systems in buildings and districts, particularly energy storage, heating and cooling networks, and demand response.
 
-| English | 中文 | Deutsch |
+| 中文 | English | Deutsch |
 | --- | --- | --- |
-| [Publications](https://lingqi-su.github.io/publications/#papers) | [论文](https://lingqi-su.github.io/zh/publications/#papers) | [Publikationen](https://lingqi-su.github.io/de/publications/#papers) |
-| [Projects](https://lingqi-su.github.io/publications/#projects) | [项目](https://lingqi-su.github.io/zh/publications/#projects) | [Projekte](https://lingqi-su.github.io/de/publications/#projects) |
-| [Teaching](https://lingqi-su.github.io/teaching/) | [教学](https://lingqi-su.github.io/zh/teaching/) | [Lehre](https://lingqi-su.github.io/de/teaching/) |
-| [CV](https://lingqi-su.github.io/cv/) | [简历](https://lingqi-su.github.io/zh/cv/) | [Lebenslauf](https://lingqi-su.github.io/de/cv/) |
+| [论文](https://lingqi-su.github.io/publications/#papers) | [Publications](https://lingqi-su.github.io/en/publications/#papers) | [Publikationen](https://lingqi-su.github.io/de/publications/#papers) |
+| [项目](https://lingqi-su.github.io/publications/#projects) | [Projects](https://lingqi-su.github.io/en/publications/#projects) | [Projekte](https://lingqi-su.github.io/de/publications/#projects) |
+| [教学](https://lingqi-su.github.io/teaching/) | [Teaching](https://lingqi-su.github.io/en/teaching/) | [Lehre](https://lingqi-su.github.io/de/teaching/) |
+| [简历](https://lingqi-su.github.io/cv/) | [CV](https://lingqi-su.github.io/en/cv/) | [Lebenslauf](https://lingqi-su.github.io/de/cv/) |
 
 ## 更新网站
 
@@ -29,13 +29,13 @@ My research focuses on the planning and operation of energy systems in buildings
 
 ### 新增论文
 
-在仓库根目录运行 `python scripts/sync.py` 预览新论文。核对作者和 DOI 后，加 `--apply` 写入本地。手工添加论文时，运行 `python scripts/localize.py` 生成中、德文详情页入口。已录用论文正式发表后，更新原记录并保留 `permalink`，已有链接就能继续使用。
+在仓库根目录运行 `python scripts/sync.py` 预览新论文。核对作者和 DOI 后，加 `--apply` 写入本地。手工添加论文时，运行 `python scripts/localize.py` 生成英、德文详情页入口和旧中文链接的跳转页。已录用论文正式发表后，更新原记录并保留 `permalink`，已有链接就能继续使用。
 
 [定时维护](https://github.com/lingqi-su/lingqi-su.github.io/actions/workflows/maintenance.yml)安排在每周一北京时间 11:00。发现新论文后可下载 `review-papers` 审阅，候选记录不会自动发布。
 
 ### 本地预览与发布
 
-首次配置可参照[维护工作流](.github/workflows/maintenance.yml)使用 Ruby 3.1、Bundler 和 Python 3.12。在仓库根目录运行以下命令，随后打开[本地中文首页](http://127.0.0.1:4178/zh/)。
+首次配置可参照[维护工作流](.github/workflows/maintenance.yml)使用 Ruby 3.1、Bundler 和 Python 3.12。在仓库根目录运行以下命令，随后打开[本地中文首页](http://127.0.0.1:4178/)。
 
 ```powershell
 bundle install

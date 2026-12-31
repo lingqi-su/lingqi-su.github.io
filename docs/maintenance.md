@@ -23,7 +23,7 @@ bundle exec jekyll serve --config _config.yml,_config.dev.yml --host 127.0.0.1 -
 | 中文、德文论文简介 | `_data/summaries.yml`，按论文标识填写，缺少译文时沿用原文 |
 | 页面结构与排版 | `_layouts/academic.html`、`_includes/` 和 `assets/css/` 下的 academic、subpages、languages、lists 样式表 |
 
-英文、中文和德文首页分别位于 `/`、`/zh/` 和 `/de/`。三个版本共用论文和项目数据。学术成果页分为论文（#papers）和项目（#projects）两个标签页。简历提供对应入口，原 /research/ 链接自动转到同语言的项目部分。历史模板和旧简历附件已排除出构建，`_site/` 由 Jekyll 生成。
+中文为默认语言，中文、英文和德文首页分别位于 `/`、`/en/` 和 `/de/`。旧的 `/zh/` 链接仍可使用，跳转时保留项目和课程锚点。三个版本共用论文和项目数据。学术成果页分为论文（#papers）和项目（#projects）两个标签页。简历提供对应入口，原 /research/ 链接自动转到同语言的项目部分。历史模板和旧简历附件已排除出构建，`_site/` 由 Jekyll 生成。
 
 首页「近期动态」按时间倒序显示最近六条论文和项目获批消息，无需单独维护动态列表。
 
@@ -34,7 +34,7 @@ bundle exec jekyll serve --config _config.yml,_config.dev.yml --host 127.0.0.1 -
 
 ## 添加课程资料
 
-课程名旁的链接可直接定位到该课程，例如 `/zh/teaching/#course-automatic-control`。在 `_data/courses.yml` 中将对应课程的 `materials: []` 替换为以下格式，保留两格缩进。每份资料只需填写一次网址，三种语言共用。可使用公开的 HTTPS 网址，或将可公开的文件放在 `assets/courses/` 下并填写站内路径。
+课程名旁的链接可直接定位到该课程，例如 `/teaching/#course-automatic-control`。在 `_data/courses.yml` 中将对应课程的 `materials: []` 替换为以下格式，保留两格缩进。每份资料只需填写一次网址，三种语言共用。可使用公开的 HTTPS 网址，或将可公开的文件放在 `assets/courses/` 下并填写站内路径。
 
 ```yaml
   materials:
@@ -63,7 +63,7 @@ python scripts/add_paper.py 10.3390/buildings16224569
 - 会议论文尚无确切出版信息时，可同时填写 `kind: conference` 和 `status: conference`，首页仅显示「会议论文」和会议名称。
 - `source_url` 可用于无 DOI 成果。仅在可公开时提供 `pdf_url` 或 `code_url`。CV 仅提供网页。
 
-使用上述脚本导入时会一并生成中、德文详情页入口。手工添加论文或从审阅包复制论文后，运行 `python scripts/localize.py` 补齐入口。生成的 `_pages/zh/publication/` 与 `_pages/de/publication/` 文件应和论文一起保存。论文原题、作者与引用信息始终共用同一份记录。
+使用上述脚本导入时会一并生成英、德文详情页入口和旧中文链接的跳转页。手工添加论文或从审阅包复制论文后，运行 `python scripts/localize.py` 补齐入口。生成的 `_pages/en/publication/`、`_pages/de/publication/` 和 `_pages/zh/publication/` 文件应和论文一起保存。论文原题、作者与引用信息始终共用同一份记录。
 
 ## 检查与定时维护
 

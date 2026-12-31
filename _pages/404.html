@@ -1,16 +1,17 @@
 ---
 layout: academic
-title: "Page not found"
+lang: zh
+title: "页面未找到"
 sitemap: false
 permalink: /404.html
 ---
 
 <section class="page-not-found">
-  <h1>Page not found</h1>
-  <p>The page you requested does not exist or may have been moved.</p>
+  <h1>页面未找到</h1>
+  <p>您访问的页面不存在或已被移动。</p>
   <p>
-    <a href="{{ '/' | relative_url }}">Return to the home page</a>
-    or visit the
-    <a href="{{ '/publications/' | relative_url }}">publications list</a>.
+    <a href="/?v={{ site.time | date: '%s' }}">返回首页</a>
+    或访问
+    <a href="/publications/?v={{ site.time | date: '%s' }}">学术成果</a>。
   </p>
 </section>

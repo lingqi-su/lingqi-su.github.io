@@ -1,0 +1,24 @@
+---
+layout: null
+---
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>页面已迁移</title>
+<link rel="canonical" href="{{ page.original | absolute_url }}">
+<script>
+(function () {
+  var dest = {{ page.original | jsonify }};
+  if (typeof dest !== "string" || !/^\/(?!\/)/.test(dest)) { return; }
+  location.replace(dest + location.search + location.hash);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url={{ page.original | absolute_url | escape }}"></noscript>
+</head>
+<body>
+<p>页面已迁移，正在跳转……如未自动跳转，请<a href="{{ page.original | escape }}">点击这里</a>。</p>
+</body>
+</html>
