@@ -20,6 +20,10 @@
   {% for grant in site.data.projects %}
   <article class="grant list-row" id="grant-{{ grant.id }}">
     <h3>{{ grant[lang].title | escape }}</h3>
+    {% assign funder = grant[lang].funder | default: grant.en.funder %}
+    {% if funder and funder != empty %}
+    <p class="grant-funder"><span class="grant-label">{{ grant[lang].funder_label | default: t.funder | escape }}</span> <span{% unless grant[lang].funder %} lang="en"{% endunless %}>{{ funder | escape }}</span></p>
+    {% endif %}
   </article>
   {% endfor %}
   </div>

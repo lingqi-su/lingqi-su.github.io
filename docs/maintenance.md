@@ -27,6 +27,8 @@ bundle exec jekyll serve --config _config.yml,_config.dev.yml --host 127.0.0.1 -
 
 首页「近期动态」按时间倒序显示最近六条论文和项目获批消息，无需单独维护动态列表。
 
+项目列表在题名下显示 `funder`。填写中文名和英文名，只有在查到正式德文名称时才填写 `de.funder`，否则德文页面自动沿用英文名。可用各语言的 `funder_label` 单独标明共同设立单位等角色。
+
 - 论文按 `date` 排序，`status: accepted` 表示已录用。三语首页、论文列表和详情页统一使用 `title` 原题。题名语言默认为英语，中文原题标记 `title_lang: zh-CN`。仅知年份时设置 `news_year_only: true`。不希望某篇论文出现在动态中时设置 `hide_update: true`。
 - 项目按 `awarded` 记录正式获批或入选时间，例如 `'2026-08'` 或 `'2026'`。没有可靠日期时省略该字段，项目仍在学术成果页的项目列表展示。请勿用执行起始月代替获批月。各语言的 `short` 用于显示计划简称，`label` 可将默认的「项目获批」改为「入选」。
 

@@ -24,6 +24,8 @@
 html[lang="zh-CN"] body{font-family:'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;line-height:1.75;letter-spacing:.01em}
 html[lang="zh-CN"] h1,html[lang="zh-CN"] h2,html[lang="zh-CN"] h3,html[lang="zh-CN"] h4{font-family:Georgia,'Songti SC',SimSun,serif}
 html[lang="zh-CN"] p{letter-spacing:.02em}
+html[lang="zh-CN"] .bio h1 span{font-family:var(--headline);letter-spacing:normal;white-space:nowrap;font-size:clamp(16px,.5em,27px)}
+html[lang="zh-CN"] .page-head h1 .muted{font-family:var(--headline);letter-spacing:normal;font-size:.68em;white-space:nowrap}
 /* German typography */
 html[lang="de"] body{line-height:1.6}
 html[lang="de"] p{text-align:left}

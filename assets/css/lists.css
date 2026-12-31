@@ -26,15 +26,22 @@ html[lang="zh-CN"] .list-row h2,html[lang="zh-CN"] .list-row h3{font-family:Geor
 .course .materials li{margin:2px 0}
 .course .materials a{color:var(--sea,#006f71);border-bottom:1px solid #b9d6d4}
 .course .materials a:hover,.course .materials a:focus-visible{border-bottom-color:var(--sea,#006f71)}
+/* Funding information under project titles */
+.grant .grant-funder{margin:2px 0 0;font-size:13.5px;line-height:1.45;color:#5b6b70;min-width:0;overflow-wrap:anywhere;word-break:normal}
+.grant .grant-funder .grant-label{color:var(--sea,#006f71);font-size:12px;letter-spacing:.01em;margin-right:.35em;font-weight:600}
 /* Long German titles and small screens */
 html[lang="de"] .list-row h2,html[lang="de"] .list-row h3{line-height:1.4;overflow-wrap:break-word;hyphens:auto}
 @media(max-width:545px){
 .list-row{padding:10px 0}
 .list-row h2,.list-row h3{font-size:18px}
 .course .materials{font-size:13.5px}
+.grant .grant-funder{font-size:13px}
+.grant .grant-funder .grant-label{font-size:11.5px}
 }
 @media(max-width:340px){
 .page-head.pub-head{display:block}
 .page-head.pub-head .quick-links{margin-top:4px}
 .course .materials a{overflow-wrap:anywhere}
+.grant .grant-funder{hyphens:auto}
+html[lang="zh-CN"] .grant .grant-funder{hyphens:none}
 }
