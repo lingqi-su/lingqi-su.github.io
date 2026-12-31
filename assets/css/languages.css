@@ -39,7 +39,6 @@ html[lang="de"] p{text-align:left}
 .main-nav{font-size:12px;gap:6px;justify-content:space-between}
 .entry{grid-template-columns:58px 1fr}
 .entry h3{font-size:17px}
-.bio .caption{min-height:45px}
 .languages{font-size:12px;gap:8px}
 }
 @media(max-width:340px){

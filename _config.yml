@@ -63,7 +63,7 @@ defaults:
 # assets. Only these page/asset files survive the build:
 #   _pages/about.html _pages/research.html _pages/teaching.html
 #   _pages/publications.html _pages/cv.html _pages/404.html
-#   assets/css/academic.css assets/js/publications.js images/profile.png
+#   assets/css/academic.css assets/js/publications.js images/profile.jpg
 # ---------------------------------------------------------------------------
 exclude:
   # legacy template pages
@@ -97,6 +97,7 @@ exclude:
   - assets/js/plugins
   - assets/js/vendor
   # legacy images
+  - images/profile.png
   - images/3953273590_704e3899d5_m.jpg
   - images/500x300.png
   - images/bachelor.jpg
