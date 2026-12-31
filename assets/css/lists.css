@@ -1,9 +1,7 @@
 /* Flat compact list rows for projects, teaching courses, and combined publications page */
 .page-head{margin-bottom:0;border-bottom:none;padding-bottom:12px}
-.page-head.pub-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;min-width:0}
+.page-head.pub-head{padding-bottom:6px}
 .page-head.pub-head h1{font-size:clamp(22px,3.4vw,30px);margin:0;letter-spacing:-.02em;min-width:0;overflow-wrap:anywhere}
-.page-head.pub-head .quick-links{margin:0;font-size:14px;white-space:nowrap}
-.page-head.pub-head .quick-links a{white-space:nowrap}
 #papers,#projects{scroll-margin-top:24px}
 #papers>h2,#projects>h2{font-size:24px;line-height:1.35;color:var(--sea);margin:20px 0 8px;letter-spacing:-.01em}
 html[lang="zh-CN"] #papers>h2,html[lang="zh-CN"] #projects>h2{font-family:Georgia,'Songti SC',SimSun,serif}
@@ -40,7 +38,6 @@ html[lang="de"] .list-row h2,html[lang="de"] .list-row h3{line-height:1.4;overfl
 }
 @media(max-width:340px){
 .page-head.pub-head{display:block}
-.page-head.pub-head .quick-links{margin-top:4px}
 .course .materials a{overflow-wrap:anywhere}
 .grant .grant-funder{hyphens:auto}
 html[lang="zh-CN"] .grant .grant-funder{hyphens:none}

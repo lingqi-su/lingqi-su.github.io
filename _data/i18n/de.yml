@@ -42,7 +42,7 @@ service:
   - Mitherausgeber des MDPI-Themenschwerpunkts „Integrated Modeling and Analytics for Sustainable Urban Energy Systems“.
   - Gutachter für Applied Energy, Advanced Sustainable Systems und Computers & Operations Research.
   - Mitarbeit am chinesischen Verbandsstandard T/ACA 2-2026 zum Aufbau und Betrieb virtueller Kraftwerke.
-pub_intro: Zeitschriftenartikel, Konferenzbeiträge und Dissertation. Ein Sternchen kennzeichnet die für die Korrespondenz verantwortlichen Autoren.
+pub_intro: '* Korrespondenzautor oder -autorin'
 journal: Zeitschrift
 conference: Konferenzbeitrag
 thesis: Dissertation

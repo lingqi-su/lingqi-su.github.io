@@ -23,7 +23,7 @@ bundle exec jekyll serve --config _config.yml,_config.dev.yml --host 127.0.0.1 -
 | 中文、德文论文简介 | `_data/summaries.yml`，按论文标识填写，缺少译文时沿用原文 |
 | 页面结构与排版 | `_layouts/academic.html`、`_includes/` 和 `assets/css/` 下的 academic、subpages、languages、lists 样式表 |
 
-英文、中文和德文首页分别位于 `/`、`/zh/` 和 `/de/`。三个版本共用论文和项目数据。学术成果页分为论文（#papers）和项目（#projects）。简历提供对应入口，原 /research/ 链接自动转到同语言的项目部分。历史模板和旧简历附件已排除出构建，`_site/` 由 Jekyll 生成。
+英文、中文和德文首页分别位于 `/`、`/zh/` 和 `/de/`。三个版本共用论文和项目数据。学术成果页分为论文（#papers）和项目（#projects）两个标签页。简历提供对应入口，原 /research/ 链接自动转到同语言的项目部分。历史模板和旧简历附件已排除出构建，`_site/` 由 Jekyll 生成。
 
 首页「近期动态」按时间倒序显示最近六条论文和项目获批消息，无需单独维护动态列表。
 
@@ -58,7 +58,7 @@ python scripts/add_paper.py 10.3390/buildings16224569
 单篇导入示例使用已有 DOI，正常结果应提示重复。换成已确认归属的新 DOI，预览正确后给该命令加 `--apply`。同名作者必须核实单位及合作者。无 DOI、作者名缩写或录用待刊的论文可参照现有记录手工添加。
 
 - `year` 用卷期年或会议年，`date` 用于排序。仅知年份时使用该年 1 月 1 日占位，不把占位日展示为正式发表日期。
-- `topics` 可多选 district、storage、ai、windows。导入后核对主题、作者和卷期。本人通讯或共同通讯才设置 `corresponding: true`。
+- `topics` 可多选 district、storage、ai、windows。导入后核对主题、作者和卷期。按论文原文填写 `corresponding_authors`，例如 `corresponding_authors: [Jie Shi, Fei Guo]`。姓名须与 `authors` 中的拼写一致，未注明时省略此字段。页面会在各通讯作者姓名后加星号，复制的引用和 BibTeX 不带星号。
 - 已录用文献用 `status: accepted`。正式刊发后在原文件更新状态、日期、DOI 和卷期，保留 `permalink`。自动同步不会覆盖已有记录。
 - 会议论文尚无确切出版信息时，可同时填写 `kind: conference` 和 `status: conference`，首页仅显示「会议论文」和会议名称。
 - `source_url` 可用于无 DOI 成果。仅在可公开时提供 `pdf_url` 或 `code_url`。CV 仅提供网页。

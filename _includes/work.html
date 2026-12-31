@@ -15,8 +15,6 @@
 {%- assign bkey = surname | remove: ' ' | remove: '-' | remove: "'" | remove: '’' | remove: '.' | remove: ',' | append: key -%}
 {%- assign is_accepted = false -%}
 {%- if paper.status == 'accepted' -%}{%- assign is_accepted = true -%}{%- endif -%}
-{%- assign is_corresponding = false -%}
-{%- if paper.corresponding -%}{%- assign is_corresponding = true -%}{%- endif -%}
 {%- assign summary_html = site.data.summaries[key][lang] -%}
 {%- assign has_body = false -%}
 {%- if summary_html == nil or summary_html == empty -%}{%- assign summary_html = include.body -%}{%- endif -%}
@@ -27,7 +25,16 @@
 {%- if paper.kind == 'journal' -%}{%- assign btype = 'article' -%}
 {%- elsif paper.kind == 'conference' -%}{%- assign btype = 'inproceedings' -%}
 {%- elsif paper.kind == 'thesis' -%}{%- assign btype = 'phdthesis' -%}{%- endif -%}
-{%- capture authors_html -%}{%- for a in paper.authors -%}{%- if a == profile_name -%}<strong>{{ a | escape }}</strong>{%- if is_corresponding -%}<span class="corr" title="{{ t.corresponding | escape }}">*</span>{%- endif -%}{%- else -%}{{ a | escape }}{%- endif -%}{% if forloop.rindex == 2 %}{{ t.author_join }}{% elsif forloop.last == false %}, {% endif %}{%- endfor -%}{%- endcapture -%}
+{%- capture authors_html -%}
+  {%- for a in paper.authors -%}
+    <span class="paper-author">
+      {%- if a == profile_name -%}<strong>{{ a | escape }}</strong>{%- else -%}{{ a | escape }}{%- endif -%}
+      {%- if paper.corresponding_authors contains a -%}
+        <sup class="corr" title="{{ t.corresponding | escape }}" aria-label="{{ t.corresponding | escape }}">*</sup>
+      {%- endif -%}
+    </span>{% if forloop.rindex == 2 %}{{ t.author_join }}{% elsif forloop.last == false %}, {% endif %}
+  {%- endfor -%}
+{%- endcapture -%}
 {%- capture authors_plain -%}{%- for a in paper.authors -%}{{ a | escape }}{% if forloop.rindex == 2 %} and {% elsif forloop.last == false %}, {% endif %}{%- endfor -%}{%- endcapture -%}
 {%- capture pages_label -%}{% if paper.pages contains '-' %}pp. {{ paper.pages | escape }}{% else %}art. no. {{ paper.pages | escape }}{% endif %}{%- endcapture -%}
 {%- capture meta_line -%}{{ paper.venue | escape }}{% if paper.volume %}, {{ paper.volume | escape }}{% endif %}{% if paper.issue %}({{ paper.issue | escape }}){% endif %}{% if paper.pages %}, {{ paper.pages | escape }}{% endif %} · {{ paper.year }}{% if is_accepted %} <span class="tag">{{ t.accepted }}</span>{% endif %}{%- endcapture -%}
@@ -74,7 +81,7 @@
   {%- else -%}
   <h3 class="paper-title" lang="{{ paper.title_lang | default: 'en' }}"><a href="{{ paper_url | relative_url }}">{{ paper.title | escape }}</a></h3>
   {%- endif -%}
-  <p class="authors">{{ authors_html }}{% if is_corresponding and include.detail %} <span class="muted"> · {{ t.corresponding }}</span>{% endif %}</p>
+  <p class="authors">{{ authors_html }}</p>
   {% if include.detail and topics_html != '' %}<p class="paper-topics">{{ topics_html }}</p>{% endif %}
   <div class="paper-tools">
     {% if paper.doi %}<a class="link" href="https://doi.org/{{ paper.doi | escape }}">DOI</a>{% elsif paper.source_url %}<a class="link" href="{{ paper.source_url | escape }}">{{ t.source }}</a>{% endif %}

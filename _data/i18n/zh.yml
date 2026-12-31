@@ -42,7 +42,7 @@ service:
   - MDPI 可持续城市能源系统集成建模与分析专题编辑。
   - Applied Energy、Advanced Sustainable Systems、Computers & Operations Research 审稿人。
   - 参与编写虚拟电厂建设与运营相关团体标准 T/ACA 2-2026。
-pub_intro: 收录期刊论文、会议论文及博士学位论文。姓名后的星号表示通讯作者或共同通讯作者。
+pub_intro: '* 通讯作者（含共同通讯作者）'
 journal: 期刊论文
 conference: 会议论文
 thesis: 学位论文
@@ -56,5 +56,5 @@ bibcopy: 复制 BibTeX
 citation: 引用格式
 success: 已复制
 failure: 复制失败
-author_join: '、'
+author_join: ', '
 accepted_note: 2026 年 11 月录用，编入 2027 年 1 月刊。

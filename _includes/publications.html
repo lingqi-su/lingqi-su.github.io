@@ -3,12 +3,11 @@
 {% assign pubs = site.publications | sort: 'date' | reverse %}
 <header class="page-head pub-head">
   <h1>{{ t.nav.publications }}</h1>
-  <p class="quick-links">
-    <a class="link" href="#papers">{{ t.papers }}</a>
-    <span aria-hidden="true">·</span>
-    <a class="link" href="#projects">{{ t.projects }}</a>
-  </p>
 </header>
+<div class="pub-tabs" aria-label="{{ t.nav.publications | escape }}">
+  <a class="pub-tab" id="tab-papers" href="#papers">{{ t.papers }}</a>
+  <a class="pub-tab" id="tab-projects" href="#projects">{{ t.projects }}</a>
+</div>
 <section id="papers">
   <h2>{{ t.papers }}</h2>
   {% if t.pub_intro %}<p class="pub-intro">{{ t.pub_intro }}</p>{% endif %}

@@ -50,6 +50,8 @@
 <link rel="stylesheet" href="/assets/css/subpages.css">
 <link rel="stylesheet" href="/assets/css/languages.css">
 {% if page.key == 'publications' or active == 'teaching' %}<link rel="stylesheet" href="/assets/css/lists.css">{% endif %}
+{% if page.key == 'publications' %}<link rel="stylesheet" href="/assets/css/academic-tabs.css">
+<script src="/assets/js/academic-tabs.js" defer></script>{% endif %}
 <script src="/assets/js/publications.js" defer></script>
 </head>
 <body data-success="{{ t.success }}" data-failure="{{ t.failure }}">

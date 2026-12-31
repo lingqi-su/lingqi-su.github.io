@@ -55,7 +55,8 @@ main a:hover{color:#142e3b}
 .topic{display:flow-root}
 .topic .question{font-size:1.18rem}
 p.link{border:0}
-.corr{color:var(--sea);font-weight:600}
+.paper-author:has(.corr){white-space:nowrap}
+.corr{font-size:.92em;line-height:0;color:var(--sea);font-weight:700;vertical-align:super}
 .paper .muted,.muted{color:#52676f}
 .paper.paper-detail{border-bottom:0}
 @media(max-width:450px){.paper-tools{gap:10px 14px}.paper-tools button,.paper-tools summary,.paper-tools a{line-height:2}}
