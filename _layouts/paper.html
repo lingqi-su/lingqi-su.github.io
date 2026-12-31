@@ -1,0 +1,11 @@
+---
+layout: academic
+---
+{% assign lang = page.lang | default: 'en' %}{% assign t = site.data.i18n[lang] %}{% assign prefix = t.prefix %}
+{% if page.collection == 'publications' %}
+{% assign doc = page %}
+{% else %}
+{% assign doc = site.publications | where: 'permalink', page.original | first %}
+{% endif %}
+<p class="muted"><a class="link" href="{{ prefix }}/publications/">&larr; {{ t.all_pubs }}</a></p>
+{% include work.html paper=doc detail=true body=content %}

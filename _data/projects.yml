@@ -1,0 +1,63 @@
+- id: young-scholars-2026
+  awarded: '2026-12'
+  zh:
+    title: 第三期高等学校建筑环境与能源应用工程等专业青年人才支撑计划（建电方向）
+    label: 入选
+  en:
+    title: Young Scholars Support Programme for Building Environment and Energy Engineering and Related Disciplines, Third Cohort (Building Electrical Engineering and Automation)
+    label: Selected
+  de:
+    title: Nachwuchsförderprogramm für Gebäude- und Energietechnik und verwandte Fachrichtungen, 3. Förderrunde (Gebäudeelektrotechnik und Gebäudeautomation)
+    label: Aufnahme ins Förderprogramm
+- id: '26692110400'
+  start: '2026-07'
+  end: '2027-06'
+  awarded: '2026-08'
+  source: https://stcsm.sh.gov.cn/zwgk/tzgs/gsgg/bsgsgg/kjjhxmjggb/20260828/31d2dbed6ab24d5bb8c9380bfdc247a6.html
+  zh:
+    title: 中德能源AI国际科技合作的精准安全治理机制研究
+    funder: 上海市科学技术委员会 · 软科学研究青年项目
+    short: 上海市软科学研究青年项目
+    role: 项目负责人
+  en:
+    title: Managing research security in Chinese–German collaboration on AI for energy systems
+    funder: Shanghai Science and Technology Commission · Soft Science Research Programme for Young Researchers
+    short: Shanghai Soft Science Research Programme
+    role: Principal investigator
+  de:
+    title: Forschungssicherheit in der deutsch-chinesischen Zusammenarbeit zu KI für Energiesysteme
+    funder: Wissenschafts- und Technologiekommission Shanghai · Nachwuchsförderung im Bereich Wissenschaftspolitik
+    short: Nachwuchsprogramm der Stadt Shanghai
+    role: Projektleitung
+- id: IBES2025KF13
+  start: '2026-01'
+  end: '2027-12'
+  awarded: '2025-12'
+  source: https://www.ahjzu.edu.cn/Intelligent/2025/1224/c9785a261870/page.htm
+  zh:
+    title: 基于深度强化学习的区域能源系统管网拓扑生成式设计研究
+    funder: 安徽建筑大学安徽省智能建筑与建筑节能重点实验室 · 开放课题
+    short: 安徽省智能建筑与建筑节能重点实验室开放课题
+    role: 课题负责人
+  en:
+    title: Generative design of district energy networks using deep reinforcement learning
+    funder: Anhui Province Key Laboratory of Intelligent Building and Building Energy Saving · Open Fund
+    short: Anhui Jianzhu University Open Fund
+    role: Principal investigator
+  de:
+    title: Generativer Entwurf thermischer Netze mit Deep Reinforcement Learning
+    funder: Anhui Province Key Laboratory of Intelligent Building and Building Energy Saving · Offene Projektförderung
+    short: Anhui Jianzhu University
+    role: Projektleitung
+- id: 24PJA131
+  start: '2024-12'
+  end: '2026-11'
+  zh:
+    title: 上海市白玉兰人才计划浦江项目（A 类）
+    role: 项目负责人
+  en:
+    title: Shanghai Magnolia Talent Programme – Pujiang Project (Category A)
+    role: Principal investigator
+  de:
+    title: Pujiang-Projekt des Shanghai Magnolia Talent Programme (Kategorie A)
+    role: Projektleitung

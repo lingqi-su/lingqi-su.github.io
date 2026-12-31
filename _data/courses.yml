@@ -1,0 +1,18 @@
+- id: automatic-control
+  title: {zh: 自动控制技术, en: Automatic Control Technology, de: Regelungstechnik}
+  materials: []
+- id: intelligent-buildings
+  title: {zh: 建筑智能环境学, en: Building Physics, de: Bauphysik}
+  materials: []
+- id: carbon-neutrality
+  title: {zh: 建筑碳中和技术前沿, en: Advances in Carbon-Neutral Building Technologies, de: Aktuelle Entwicklungen im klimaneutralen Bauen}
+  materials: []
+- id: smart-grids
+  title: {zh: 能源互联网与智能电网, en: Integrated Energy System and Smart Grid, de: Integrierte Energiesysteme und intelligente Stromnetze}
+  materials: []
+- id: building-construction
+  title: {zh: 房屋建筑学, en: Building Construction, de: Baukonstruktion}
+  materials: []
+- id: cad-bim
+  title: {zh: 建筑 CAD 与 BIM, en: CAD and BIM for Buildings, de: CAD und BIM im Bauwesen}
+  materials: []

@@ -1,0 +1,21 @@
+{% assign lang = page.lang | default: 'en' %}
+{% assign t = site.data.i18n[lang] %}
+{% assign prefix = t.prefix %}
+{% assign p = site.data.profile %}
+<section class="bio">
+<div>
+<h1>{{ t.name }}{% if t.other_name %} <span>{{ t.other_name }}</span>{% endif %}</h1>
+<div class="caption">{{ t.position }} &nbsp;·&nbsp; {{ t.institution }}</div>
+<p>{{ t.intro }}</p>
+<div class="connections">
+<span><a class="link" href="mailto:{{ p.email }}">{{ t.email }}</a></span>
+{% if p.scholar %}<span><a class="link" href="{{ p.scholar }}">Google Scholar ↗</a></span>{% endif %}
+{% if p.orcid %}<span><a class="link" href="{{ p.orcid }}">ORCID ↗</a></span>{% endif %}
+{% if p.github %}<span><a class="link" href="{{ p.github }}">GitHub ↗</a></span>{% endif %}
+</div>
+</div>
+<img src="/images/profile.png" alt="{{ t.name }}">
+</section>
+{% include updates.html %}
+<div class="heading"><h2>{{ t.beyond }}</h2></div>
+<p>{{ t.personal }}</p>

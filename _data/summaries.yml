@@ -1,0 +1,51 @@
+'2018a':
+  zh: 通过调节循环液体中磁性颗粒的浓度，使流体窗在不同遮阳状态之间切换，同时回收太阳热能。完全遮阳时，原型装置的典型集热效率为 45%。
+  de: Die Konzentration magnetischer Partikel in der zirkulierenden Flüssigkeit bestimmt, wie viel Sonnenlicht das Fenster durchlässt. Bei voller Verschattung konnte der Prototyp rund 45 % der einfallenden Sonnenenergie als Wärme nutzen.
+'2018b':
+  zh: 研究利用玻璃夹层内的毛细通道进行辐射制冷。原型试验和办公室模拟用于评估玻璃表面的冷却能力及其对室温的影响。
+  de: In einem Glasverbund zirkuliert Flüssigkeit durch feine Kanäle und kühlt die Glasfläche. An einem Prototyp und in einer Bürosimulation untersuchten wir die Kühlleistung und ihren Einfluss auf die Raumtemperatur.
+'2019a':
+  zh: 研究将带毛细通道的玻璃板嵌入三层玻璃窗，并结合可逆热泵实现供暖和制冷。长期模拟比较了不同窗地面积比和室内得热条件下的热舒适性与季节能效。
+  de: Kapillarglas in einer Dreifachverglasung ermöglicht in Verbindung mit einer reversiblen Wärmepumpe das Heizen und Kühlen. Langzeitsimulationen zeigen den Einfluss der Fensterfläche und der internen Wärmelasten auf Behaglichkeit und Effizienz.
+'2019b':
+  zh: 提出流体窗的简化模型，用于计算毛细玻璃板内的温度与流量分布，以及窗体的光学和传热特性，为整栋建筑模拟提供基础。
+  de: Vereinfachte Modelle beschreiben die Temperatur- und Strömungsverteilung in einer Kapillarglasscheibe sowie deren optisches und thermisches Verhalten. Damit lassen sich ganze Fassaden und Gebäude simulieren.
+'2020':
+  zh: 通过建筑模拟分析窗墙比对三层玻璃流体窗能耗与热舒适性的影响。增大窗墙比可提高热泵效率，同时也会增加建筑的供暖和制冷需求。
+  de: Die Studie untersucht, wie der Fensterflächenanteil die Behaglichkeit und den Energiebedarf bei einer Dreifachverglasung mit Flüssigkeitszirkulation beeinflusst. Größere Fenster erhöhen im Modell sowohl die Effizienz der Wärmepumpe als auch den Heiz- und Kühlbedarf.
+'2021a':
+  zh: 博士论文建立了智能流体窗的光学、传热和流动模型，并与数值模拟结果对照，研究其在供暖、制冷、遮阳和太阳能利用中的表现。
+  de: In meiner Dissertation entwickelte ich Modelle für Optik, Wärmeübertragung und Strömung in intelligenten Fenstern. Ich verglich sie mit numerischen Simulationen und untersuchte Anwendungen zum Heizen, Kühlen, Verschatten und Gewinnen von Solarwärme.
+'2021b':
+  zh: 将图论方法与多准则决策相结合，联合比较区域供冷供热系统的能源站选址和管网布局方案，并在中国一项实际区域供冷工程中与工程师的设计方案进行对照。
+  de: Graphenbasierte Verfahren und eine multikriterielle Bewertung verbinden die Standortwahl für Energiezentralen mit dem Netzentwurf. Für ein Fernkälteprojekt in China verglichen wir die Ergebnisse mit den Entwürfen der Fachplaner.
+'2022a':
+  zh: 将能源站位置与管道连接方案纳入同一个多目标遗传算法，采用专门的交叉和变异操作保持管网可行性。在六个城区案例中，与工程参考方案比较投资成本和压降。
+  de: Ein genetischer Mehrzielalgorithmus bestimmt Leitungsverläufe und Standorte der Energiezentralen gemeinsam. Spezielle Kreuzungs- und Mutationsverfahren erhalten gültige Netzstrukturen. Für sechs Stadtquartiere verglichen wir Kosten und Druckverluste mit Referenzentwürfen.
+'2023':
+  zh: 搭建集光伏发电与保温隔热于一体的有源动态复合围护结构，比较冬季不同天气下热水循环对内表面温度及建筑得失热的影响。
+  de: Der untersuchte Fassadenaufbau verbindet Photovoltaik mit Wärmedämmung. Wintermessungen zeigen, wie die Warmwasserzirkulation bei unterschiedlicher Witterung die innere Oberflächentemperatur sowie Wärmegewinne und Wärmeverluste verändert.
+'2024a':
+  zh: 针对区域供冷需求逐步增长的投运初期，建立混合整数线性规划模型，联合优化冷机选型、扩容时点与运行方式，并以吉隆坡实际项目评估备用冷机参与日常运行的经济价值。
+  de: Für die Anlaufphase eines Fernkältenetzes bestimmen wir mit gemischt-ganzzahliger linearer Optimierung die Größe der Kältemaschinen, den Ausbauzeitpunkt und den Betrieb. Ein Projekt in Kuala Lumpur zeigt, wann sich der reguläre Einsatz von Reservemaschinen lohnt.
+'2024b':
+  zh: 综述城市建筑能耗模拟中的灰箱方法，讨论如何将建筑物理模型与实测数据结合，估算城市建筑群的能源需求。
+  de: Der Übersichtsartikel zeigt, wie Grey-Box-Modelle bauphysikalische Zusammenhänge und Messdaten verbinden, um den Energiebedarf städtischer Gebäudebestände abzuschätzen.
+'2025a':
+  zh: 以上海高密度城区为例，研究建筑密度和空间布局对屋顶及立面光伏利用潜力的影响。
+  de: Am Beispiel dicht bebauter Stadtviertel in Shanghai untersuchen wir, wie die Dichte und Anordnung der Gebäude das Photovoltaikpotenzial von Dächern und Fassaden beeinflussen.
+'2026a':
+  zh: 在采用北京气象与电价数据的第五代区域供冷供热模拟系统中，比较三种管径下的恒定日温度控制与预测控制。预测控制使年化成本降低 0.17%～0.52%，其中原管径配合预测控制的方案年化成本最低。
+  de: Für ein simuliertes Wärme- und Kältenetz der fünften Generation (5GDHC) verglichen wir drei Rohrdimensionierungen anhand von Wetter- und Tarifdaten aus Peking. Gegenüber einer täglich konstanten Netztemperatur senkte die prädiktive Regelung die jährlichen Gesamtkosten um 0,17 bis 0,52 %. Am günstigsten war die ursprüngliche Dimensionierung mit prädiktiver Regelung.
+'2026b':
+  zh: 分析管径对管网建设成本和管内水体蓄热能力的影响，研究增加管径带来的运行灵活性是否值得额外投资。
+  de: Größere Rohrdurchmesser erhöhen das Wasservolumen und damit die thermische Speicherkapazität eines Netzes. Wir untersuchen, wann die zusätzliche Flexibilität die höheren Investitionen rechtfertigt.
+'2026c':
+  zh: 以内部收益率为指标，研究分时电价和最大需量电费共同作用下，建筑供冷系统中冰蓄冷容量与投资回报之间的关系。
+  de: Wir untersuchen, wie sich die Größe eines Eisspeichers für die Gebäudekühlung auf den internen Zinsfuß der Investition auswirkt. Dabei berücksichtigen wir zeitabhängige Strompreise und Leistungspreise für die maximale Bezugsleistung.
+'2026d':
+  zh: 在模拟路网上训练深度强化学习模型，逐段生成区域能源系统管网。综合考虑管道投资和水泵运行费用，从模型为每个区域生成的 16 个方案中选取全寿命周期成本最低的方案。在国内六个实际区域中，五个区域的最优样本成本低于最短路径基准方案，最大降幅为 9.55%。
+  de: Ein auf synthetischen Straßennetzen trainiertes Reinforcement-Learning-Modell entwirft thermische Netze Abschnitt für Abschnitt. In fünf von sechs untersuchten Quartieren in China lagen die Lebenszykluskosten der günstigsten von jeweils 16 Varianten unter denen der Referenzlösung auf Basis kürzester Wege. Unter Berücksichtigung der Investitionskosten für die Rohrleitungen und der Betriebskosten der Pumpen betrug die größte Einsparung 9,55 %.
+'2027a':
+  zh: 研究电动汽车和多种储能技术参与区域综合能源系统改造的方案，分析建筑电气化对系统设计与运行的影响。
+  de: Die Studie bewertet Varianten zur Modernisierung eines Quartiersenergiesystems mit Elektrofahrzeugen und unterschiedlichen Speichern. Im Mittelpunkt steht der Einfluss der Elektrifizierung von Gebäuden auf Auslegung und Betrieb.

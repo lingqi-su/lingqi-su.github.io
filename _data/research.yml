@@ -1,0 +1,36 @@
+- id: district
+  title: District energy systems
+  question: Where should energy plants go, and which buildings should they serve?
+  text: >-
+    I study how plant locations, pipe routes and equipment capacities shape
+    the cost of district heating and cooling. When a district grows in stages,
+    a second decision matters just as much as the final layout — when to add
+    capacity as new buildings connect.
+  method: Graph algorithms, mixed-integer programming and multi-objective optimization
+- id: storage
+  title: Energy storage & flexibility
+  question: How much storage is worth installing in a building?
+  text: >-
+    A building can shift demand by charging a battery, making ice or using
+    the thermal mass of its structure. I investigate how these options work
+    together, how tariffs change their returns, and how much flexibility
+    the water already in a district network can provide.
+  method: Investment analysis, thermal modeling and predictive control
+- id: ai
+  title: Energy AI & electricity markets
+  question: How can buildings respond to changing electricity prices?
+  text: >-
+    My work on demand response and virtual power plants examines which loads
+    can shift in time while meeting comfort and equipment constraints. I also
+    explore how reinforcement learning can help engineers search for promising
+    district energy network designs.
+  method: Reinforcement learning, load forecasting and constrained scheduling
+- id: windows
+  title: Building envelopes & urban energy
+  question: What can a window do with the solar heat it absorbs?
+  text: >-
+    During my doctorate in Jena, I studied windows with liquid circulating
+    through narrow channels in the glass. The liquid can collect heat or
+    change the shading of a room. My subsequent collaborations extend to
+    urban building energy models and the solar potential of façades and roofs.
+  method: Heat transfer simulation, prototype testing and building energy modeling

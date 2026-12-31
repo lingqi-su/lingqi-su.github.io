@@ -1,311 +1,148 @@
-# Welcome to Jekyll!
-#
-# This config file is meant for settings that affect your entire site, values
-# which you are expected to set up once and rarely need to edit after that.
-# For technical reasons, this file is *NOT* reloaded automatically when you use
-# `jekyll serve`. If you change this file, please restart the server process.
+# ---------------------------------------------------------------------------
+# Lingqi Su - academic personal site
+# Jekyll 3.9.2 / GitHub Pages user site: https://lingqi-su.github.io
+# Repository: lingqi-su/lingqi-su.github.io
+# ---------------------------------------------------------------------------
 
-# Site Settings
-locale                   : "en-US"
-title                    : "Lingqi Su / 苏灵奇"
-title_separator          : "-"
-name                     : &name "Lingqi Su / 苏灵奇"
-description              : &description "personal description"
-url                      : https://lingqi-su.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
-baseurl                  : "" # the subpath of your site, e.g. "/blog"
-repository               : "lingqi-su/lingqi-su.github.io"
-teaser                   :  # filename of teaser fallback teaser image placed in /images/, .e.g. "500x300.png"
-breadcrumbs              : false # true, false (default)
-words_per_minute         : 160
-future                   : true
-read_more                : "disabled" # if enabled, adds "Read more" links to excerpts
-talkmap_link             : false #change to true to add link to talkmap on talks page
-comments:
-  provider               : # false (default), "disqus", "discourse", "facebook", "google-plus", "staticman", "custom"
-  disqus:
-    shortname            :
-  discourse:
-    server               : # https://meta.discourse.org/t/embedding-discourse-comments-via-javascript/31963 , e.g.: meta.discourse.org
-  facebook:
-    appid                :
-    num_posts            : # 5 (default)
-    colorscheme          : # "light" (default), "dark"
-staticman:
-  allowedFields          : ['name', 'email', 'url', 'message']
-  branch                 : "gh-pages" # "master", "gh-pages"
-  commitMessage          : "New comment."
-  filename               : comment-{@timestamp}
-  format                 : "yml"
-  moderation             : true
-  path                   : "_data/comments/{options.slug}"
-  requiredFields         : ['name', 'email', 'message']
-  transforms:
-    email                : "md5"
-  generatedFields:
-    date:
-      type               : "date"
-      options:
-        format           : "iso8601" # "iso8601" (default), "timestamp-seconds", "timestamp-milliseconds"
-atom_feed:
-  path                   : # blank (default) uses feed.xml
+title: Lingqi Su
+name: Lingqi Su
+description: >-
+  Lingqi Su, Assistant Professor at Tongji University. Research on district
+  energy networks, energy storage, demand flexibility and electricity markets.
+url: "https://lingqi-su.github.io"
+baseurl: ""
+repository: "lingqi-su/lingqi-su.github.io"
 
-# SEO Related
-google_site_verification :
-bing_site_verification   :
-alexa_site_verification  :
-yandex_site_verification :
+locale: en
+lang: en
+timezone: Asia/Shanghai
 
-# Social Sharing
-twitter:
-  username               : &twitter
-facebook:
-  username               :
-  app_id                 :
-  publisher              :
-og_image                 :  # Open Graph/Twitter default site image
-# For specifying social profiles
-# - https://developers.google.com/structured-data/customize/social-profiles
-social:
-  type                   : # Person or Organization (defaults to Person)
-  name                   : # If the user or organization name differs from the site's name
-  links: # An array of links to social media profiles
+# Build settings
+future: true
+permalink: pretty
+lsi: false
 
-
-# Analytics
-analytics:
-  provider               :  "google-universal" # false (default), "google", "google-universal", "custom"
-  google:
-    tracking_id          :
-
-
-# Site Author
-author:
-  name             : "Lingqi Su"
-  avatar           : "profile.png"
-  bio              : "Assistant Professor @ Tongji University"
-  location         : "Shanghai"
-  employer         : "Tongji University"
-  pubmed           : 
-  googlescholar    : "http://scholar.google.com/citations?user=j2WttdwAAAAJ"
-  email            : "su.lingqi@live.com"
-  researchgate     : "https://www.researchgate.net/profile/Lingqi-Su"
-  uri              :
-  bitbucket        :
-  codepen          :
-  dribbble         :
-  flickr           :
-  facebook         :
-  foursquare       :
-  github           : "lingqi-su"
-  google_plus      :
-  keybase          :
-  instagram        :
-  impactstory      : #"https://profiles.impactstory.org/u/xxxx-xxxx-xxxx-xxxx"
-  lastfm           :
-  linkedin         : "lingqi-su-906243118"
-  orcid            : "https://orcid.org/0000-0002-4879-5258"
-  pinterest        :
-  soundcloud       :
-  stackoverflow    : # http://stackoverflow.com/users/123456/username
-  steam            :
-  tumblr           :
-  twitter          : 
-  vine             :
-  weibo            :
-  xing             :
-  youtube          :
-  wikipedia        :
-
-
-# Reading Files
-include:
-  - .htaccess
-  - _pages
-  - files
-exclude:
-  - "*.sublime-project"
-  - "*.sublime-workspace"
-  - .asset-cache
-  - .bundle
-  - .jekyll-assets-cache
-  - .sass-cache
-  - CHANGELOG
-  - Capfile
-  - Gemfile
-  - Gruntfile.js
-  - LICENSE
-  - README
-  - Rakefile
-  - assets/js/_main.js
-  - assets/js/plugins
-  - assets/js/vendor
-  - config
-  - gulpfile.js
-  - log
-  - node_modules
-  - package.json
-  - tmp
-  - vendor
-keep_files:
-  - .git
-  - .svn
-encoding: "utf-8"
-markdown_ext: "markdown,mkdown,mkdn,mkd,md"
-
-
-# Conversion
 markdown: kramdown
 highlighter: rouge
-lsi: false
-excerpt_separator: "\n\n"
-incremental: false
-
-
-# Markdown Processing
 kramdown:
   input: GFM
-  hard_wrap: false
   auto_ids: true
-  footnote_nr: 1
-  entity_output: as_char
-  toc_levels: 1..6
-  smart_quotes: lsquo,rsquo,ldquo,rdquo
-  enable_coderay: false
 
+# Keep the underscore pages directory processable.
+include:
+  - _pages
 
-# Collections
+plugins:
+  - jekyll-sitemap
+  - jekyll-redirect-from
+
+# No blog / feed output on this site.
+feed:
+  enabled: false
+
+# Publications collection (markdown docs with permalinks such as
+# /publication/2024a). Layout defaults to "paper".
 collections:
-  teaching:
-    output: true
-    permalink: /:collection/:path/
   publications:
     output: true
-    permalink: /:collection/:path/
-  portfolio:
-    output: true
-    permalink: /:collection/:path/
-  talks:
-    output: true
-    permalink: /:collection/:path/
 
-
-# Defaults
 defaults:
-  # _posts
-  - scope:
-      path: ""
-      type: posts
-    values:
-      layout: single
-      author_profile: true
-      read_time: true
-      comments: true
-      share: true
-      related: true
-  # _pages
-  - scope:
-      path: ""
-      type: pages
-    values:
-      layout: single
-      author_profile: true
-  # _teaching
-  - scope:
-      path: ""
-      type: teaching
-    values:
-      layout: single
-      author_profile: true
-      share: true
-      comments: true
-  # _publications
   - scope:
       path: ""
       type: publications
     values:
-      layout: single
-      author_profile: true
-      share: true
-      comments: true
-  # _portfolio
+      layout: paper
   - scope:
       path: ""
-      type: portfolio
+      type: pages
     values:
-      layout: single
-      author_profile: true
-      share: true
-      comment: true
-  # _talks
-  - scope:
-      path: ""
-      type: talks
-    values:
-      layout: talk
-      author_profile: true
-      share: true
+      layout: academic
 
-# Sass/SCSS
-sass:
-  sass_dir: _sass
-  style: compressed # http://sass-lang.com/documentation/file.SASS_REFERENCE.html#output_style
-
-
-# Outputting
-permalink: /:categories/:title/
-# paginate: 5 # amount of posts to show
-# paginate_path: /page:num/
-timezone: America/Los_Angeles # http://en.wikipedia.org/wiki/List_of_tz_database_time_zones
-
-
-# Plugins
-plugins:
-  - jekyll-paginate
-  - jekyll-sitemap
-  - jekyll-gist
-  - jekyll-feed
-  - jekyll-redirect-from
-# mimic GitHub Pages with --safe
-whitelist:
-  - jekyll-paginate
-  - jekyll-sitemap
-  - jekyll-gist
-  - jekyll-feed
-  - jemoji
-
-
-# Archives
-#  Type
-#  - GitHub Pages compatible archive pages built with Liquid ~> type: liquid (default)
-#  - Jekyll Archives plugin archive pages ~> type: jekyll-archives
-#  Path (examples)
-#  - Archive page should exist at path when using Liquid method or you can
-#    expect broken links (especially with breadcrumbs enabled)
-#  - <base_path>/tags/my-awesome-tag/index.html ~> path: /tags/
-#  - <base_path/categories/my-awesome-category/index.html ~> path: /categories/
-#  - <base_path/my-awesome-category/index.html ~> path: /
-category_archive:
-  type: liquid
-  path: /categories/
-tag_archive:
-  type: liquid
-  path: /tags/
-# https://github.com/jekyll/jekyll-archives
-# jekyll-archives:
-#   enabled:
-#     - categories
-#     - tags
-#   layouts:
-#     category: archive-taxonomy
-#     tag: archive-taxonomy
-#   permalinks:
-#     category: /categories/:name/
-#     tag: /tags/:name/
-
-
-# HTML Compression
-# - http://jch.penibelst.de/
-compress_html:
-  clippings: all
-  ignore:
-    envs: development
+# ---------------------------------------------------------------------------
+# Exclude ALL legacy academicpages template sample pages and old static
+# assets. Only these page/asset files survive the build:
+#   _pages/about.html _pages/research.html _pages/teaching.html
+#   _pages/publications.html _pages/cv.html _pages/404.html
+#   assets/css/academic.css assets/js/publications.js images/profile.png
+# ---------------------------------------------------------------------------
+exclude:
+  # legacy template pages
+  - _pages/404.md
+  - _pages/about.md
+  - _pages/cv.md
+  - _pages/archive-layout-with-content.md
+  - _pages/category-archive.html
+  - _pages/collection-archive.html
+  - _pages/markdown.md
+  - _pages/non-menu-page.md
+  - _pages/page-archive.html
+  - _pages/portfolio.html
+  - _pages/publications.md
+  - _pages/sitemap.md
+  - _pages/tag-archive.html
+  - _pages/talkmap.html
+  - _pages/talks.html
+  - _pages/terms.md
+  - _pages/year-archive.html
+  # legacy css / fonts
+  - assets/css/academicons.css
+  - assets/css/academicons.min.css
+  - assets/css/collapse.css
+  - assets/css/main.scss
+  - assets/fonts
+  # legacy js
+  - assets/js/_main.js
+  - assets/js/collapse.js
+  - assets/js/main.min.js
+  - assets/js/plugins
+  - assets/js/vendor
+  # legacy images
+  - images/3953273590_704e3899d5_m.jpg
+  - images/500x300.png
+  - images/bachelor.jpg
+  - images/bio-photo-2.jpg
+  - images/bio-photo.jpg
+  - images/browserconfig.xml
+  - images/bvb.JPG
+  - images/editing-talk.png
+  - images/foo-bar-identity-th.jpg
+  - images/foo-bar-identity.jpg
+  - images/image-alignment-1200x4002.jpg
+  - images/image-alignment-150x150.jpg
+  - images/image-alignment-300x200.jpg
+  - images/image-alignment-580x300.jpg
+  - images/manifest.json
+  - images/mstile-144x144.png
+  - images/mstile-150x150.png
+  - images/mstile-310x150.png
+  - images/mstile-310x310.png
+  - images/mstile-70x70.png
+  - images/paragraph-indent.png
+  - images/paragraph-no-indent.png
+  - images/safari-pinned-tab.svg
+  - images/site-logo.png
+  # legacy generators / docs / tests / tooling (not site content)
+  - _posts
+  - files
+  - talkmap
+  - talkmap.py
+  - talkmap.ipynb
+  - README.md
+  - CONTRIBUTING.md
+  - LICENSE
+  - CHANGELOG.md
+  - package.json
+  - requirements.txt
+  - docs
+  - tests
+  - scripts
+  - markdown_generator
+  - package
+  - vendor
+  - node_modules
+  - .sass-cache
+  - Gemfile
+  - Gemfile.lock
+  - Rakefile
+  - "*.gem"
+  - "*.gemspec"

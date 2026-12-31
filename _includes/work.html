@@ -1,0 +1,101 @@
+{% comment %}
+  Localized renderer for one publication document.
+  Usage:
+    include work.html paper=paper                          listing row
+    include work.html paper=page detail=true body=content  detail page
+{% endcomment %}
+{%- assign lang = page.lang | default: 'en' -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- assign prefix = t.prefix -%}
+{%- assign paper = include.paper -%}
+{%- assign profile_name = site.data.profile.name -%}
+{%- assign key = paper.permalink | split: '/' | last -%}
+{%- assign paper_url = prefix | append: paper.permalink -%}
+{%- assign surname = paper.authors | first | split: ' ' | last | downcase -%}
+{%- assign bkey = surname | remove: ' ' | remove: '-' | remove: "'" | remove: '’' | remove: '.' | remove: ',' | append: key -%}
+{%- assign is_accepted = false -%}
+{%- if paper.status == 'accepted' -%}{%- assign is_accepted = true -%}{%- endif -%}
+{%- assign is_corresponding = false -%}
+{%- if paper.corresponding -%}{%- assign is_corresponding = true -%}{%- endif -%}
+{%- assign summary_html = site.data.summaries[key][lang] -%}
+{%- assign has_body = false -%}
+{%- if summary_html == nil or summary_html == empty -%}{%- assign summary_html = include.body -%}{%- endif -%}
+{%- if summary_html == nil or summary_html == empty -%}{%- assign summary_html = paper.content -%}{%- endif -%}
+{%- assign summary_text = summary_html | strip_html | strip -%}
+{%- if summary_text.size > 0 -%}{%- assign has_body = true -%}{%- endif -%}
+{%- assign btype = 'misc' -%}
+{%- if paper.kind == 'journal' -%}{%- assign btype = 'article' -%}
+{%- elsif paper.kind == 'conference' -%}{%- assign btype = 'inproceedings' -%}
+{%- elsif paper.kind == 'thesis' -%}{%- assign btype = 'phdthesis' -%}{%- endif -%}
+{%- capture authors_html -%}{%- for a in paper.authors -%}{%- if a == profile_name -%}<strong>{{ a | escape }}</strong>{%- if is_corresponding -%}<span class="corr" title="{{ t.corresponding | escape }}">*</span>{%- endif -%}{%- else -%}{{ a | escape }}{%- endif -%}{% if forloop.rindex == 2 %}{{ t.author_join }}{% elsif forloop.last == false %}, {% endif %}{%- endfor -%}{%- endcapture -%}
+{%- capture authors_plain -%}{%- for a in paper.authors -%}{{ a | escape }}{% if forloop.rindex == 2 %} and {% elsif forloop.last == false %}, {% endif %}{%- endfor -%}{%- endcapture -%}
+{%- capture pages_label -%}{% if paper.pages contains '-' %}pp. {{ paper.pages | escape }}{% else %}art. no. {{ paper.pages | escape }}{% endif %}{%- endcapture -%}
+{%- capture meta_line -%}{{ paper.venue | escape }}{% if paper.volume %}, {{ paper.volume | escape }}{% endif %}{% if paper.issue %}({{ paper.issue | escape }}){% endif %}{% if paper.pages %}, {{ paper.pages | escape }}{% endif %} · {{ paper.year }}{% if is_accepted %} <span class="tag">{{ t.accepted }}</span>{% endif %}{%- endcapture -%}
+{%- capture citation_html -%}{{ authors_plain }}. &#8220;{{ paper.title | escape }}.&#8221; <em>{{ paper.venue | escape }}</em>{% if paper.volume %} {{ paper.volume | escape }}{% endif %}{% if paper.issue %}, no. {{ paper.issue | escape }}{% endif %}{% if paper.pages %}, {{ pages_label }}{% endif %}, {{ paper.year }}.{% if is_accepted %} To appear.{% endif %}{% if paper.doi %} https://doi.org/{{ paper.doi | escape }}{% elsif paper.source_url %} {{ paper.source_url | escape }}{% endif %}{%- endcapture -%}
+{%- assign authors_bibtex = paper.authors | join: ' and ' -%}
+{%- capture bib_note -%}{% if is_accepted %}Accepted{% endif %}{% if paper.note %}{% if is_accepted %}; {% endif %}{{ paper.note }}{% endif %}{%- endcapture -%}
+{%- capture bibtex_text -%}@{{ btype }}&#123;{{ bkey }},
+  author = &#123;{{ authors_bibtex | escape }}&#125;,
+  title = &#123;&#123;{{ paper.title | escape }}&#125;&#125;,
+{%- if paper.kind == 'journal' %}
+  journal = &#123;{{ paper.venue | escape }}&#125;,
+{%- endif %}
+{%- if paper.kind == 'conference' %}
+  booktitle = &#123;{{ paper.venue | escape }}&#125;,
+{%- endif %}
+{%- if paper.kind == 'thesis' %}
+  school = &#123;{{ paper.venue | escape }}&#125;,
+{%- endif %}
+{%- if paper.volume %}
+  volume = &#123;{{ paper.volume | escape }}&#125;,
+{%- endif %}
+{%- if paper.issue %}
+  number = &#123;{{ paper.issue | escape }}&#125;,
+{%- endif %}
+{%- if paper.pages %}
+  pages = &#123;{{ paper.pages | escape }}&#125;,
+{%- endif %}
+  year = &#123;{{ paper.year }}&#125;,
+{%- if paper.doi %}
+  doi = &#123;{{ paper.doi | escape }}&#125;,
+{%- endif %}
+{%- if paper.pdf_url or paper.source_url %}
+  url = &#123;{{ paper.pdf_url | default: paper.source_url | escape }}&#125;,
+{%- endif %}
+{%- if bib_note != '' %}
+  note = &#123;{{ bib_note | escape }}&#125;,
+{%- endif %}
+&#125;{%- endcapture -%}
+{%- capture topics_html -%}{%- if paper.topics -%}{%- for topic in paper.topics -%}{%- assign topic_name = t.topics[topic] -%}{%- if topic_name == blank -%}{%- assign area = site.data.research | where: 'id', topic | first -%}{%- assign topic_name = area.title -%}{%- endif -%}{%- if topic_name -%}{% unless forloop.first %} {% endunless %}<span class="tag">{{ topic_name | escape }}</span>{%- endif -%}{%- endfor -%}{%- endif -%}{%- endcapture -%}
+<article class="paper{% if include.detail %} paper-detail{% endif %}">
+  <p class="paper-meta">{{ meta_line }}</p>
+  {%- if include.detail -%}
+  <h1 class="paper-title" lang="{{ paper.title_lang | default: 'en' }}">{{ paper.title | escape }}</h1>
+  {%- else -%}
+  <h3 class="paper-title" lang="{{ paper.title_lang | default: 'en' }}"><a href="{{ paper_url | relative_url }}">{{ paper.title | escape }}</a></h3>
+  {%- endif -%}
+  <p class="authors">{{ authors_html }}{% if is_corresponding and include.detail %} <span class="muted"> · {{ t.corresponding }}</span>{% endif %}</p>
+  {% if include.detail and topics_html != '' %}<p class="paper-topics">{{ topics_html }}</p>{% endif %}
+  <div class="paper-tools">
+    {% if paper.doi %}<a class="link" href="https://doi.org/{{ paper.doi | escape }}">DOI</a>{% elsif paper.source_url %}<a class="link" href="{{ paper.source_url | escape }}">{{ t.source }}</a>{% endif %}
+    {% if paper.pdf_url %}<a class="button" href="{{ paper.pdf_url | escape }}">PDF</a>{% endif %}
+    {% if paper.code_url %}<a class="button" href="{{ paper.code_url | escape }}">{{ t.code }}</a>{% endif %}
+    <button type="button" class="button copy-button" data-copy="citation-{{ key }}" hidden>{{ t.copy }}</button>
+    {% if has_body %}
+    <details class="summary"{% if include.detail %} open{% endif %}>
+      <summary>{{ t.summary }}</summary>
+      {{ summary_html | markdownify }}
+    </details>
+    {% endif %}
+    <details class="bibtex">
+      <summary>BibTeX</summary>
+      <pre id="bibtex-{{ key }}">{{ bibtex_text }}</pre>
+      <button type="button" class="button copy-button" data-copy="bibtex-{{ key }}" hidden>{{ t.bibcopy }}</button>
+    </details>
+    <details class="citation">
+      <summary>{{ t.citation }}</summary>
+      <p id="citation-{{ key }}">{{ citation_html }}</p>
+    </details>
+  </div>
+  {%- if paper.note -%}{%- if lang != 'en' and key == '2027a' -%}<p class="muted">{{ t.accepted_note | escape }}</p>{%- else -%}<p class="muted">{{ paper.note | escape }}</p>{%- endif -%}{%- endif -%}
+</article>

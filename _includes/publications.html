@@ -1,0 +1,26 @@
+{% assign lang = page.lang | default: 'en' %}
+{% assign t = site.data.i18n[lang] %}
+{% assign pubs = site.publications | sort: 'date' | reverse %}
+<header class="page-head pub-head">
+  <h1>{{ t.nav.publications }}</h1>
+  <p class="quick-links">
+    <a class="link" href="#papers">{{ t.papers }}</a>
+    <span aria-hidden="true">·</span>
+    <a class="link" href="#projects">{{ t.projects }}</a>
+  </p>
+</header>
+<section id="papers">
+  <h2>{{ t.papers }}</h2>
+  {% if t.pub_intro %}<p class="pub-intro">{{ t.pub_intro }}</p>{% endif %}
+  <div id="pub-list" class="pub-list">{% for paper in pubs %}{% include work.html paper=paper %}{% endfor %}</div>
+</section>
+<section id="projects">
+  <h2>{{ t.projects }}</h2>
+  <div class="list-rows">
+  {% for grant in site.data.projects %}
+  <article class="grant list-row" id="grant-{{ grant.id }}">
+    <h3>{{ grant[lang].title | escape }}</h3>
+  </article>
+  {% endfor %}
+  </div>
+</section>

@@ -1,0 +1,55 @@
+{% case include.id %}
+{% when 'district' %}
+<svg class="diagram" viewBox="0 0 240 158" role="img" aria-label="Schematic of a two-pipe network connecting three buildings">
+<defs><g id="ls-building" stroke="#142e3b" stroke-width="1.6" stroke-linejoin="round">
+<path d="M0 0v-44l24-12 17 9v44L17 9Z" fill="#fcfcf9"/><path d="M0-44l17 9 24-12M17-35V9M5-33v22m6-18v21m13-21 11-6M24-21l11-6M24-13l11-6M24-5l11-6" fill="none"/></g></defs>
+<g stroke="#142e3b" stroke-linejoin="round" fill="none" stroke-width="3"><path d="M22 71v19l95 49 96-49V71M80 120l49-25V71"/><path d="M30 68v17l87 45 88-45V68M72 116l49-25V70" stroke="#bd603e"/></g>
+<g fill="#fcfcf9" stroke="#142e3b" stroke-width="2"><circle cx="80" cy="120" r="4"/><circle cx="117" cy="139" r="4"/><circle cx="72" cy="116" r="4" stroke="#bd603e"/></g>
+<use href="#ls-building" transform="translate(7 66)"/><use href="#ls-building" transform="translate(104 73) scale(1.14)"/><use href="#ls-building" transform="translate(191 66)"/>
+</svg>
+{% when 'storage' %}
+<svg class="diagram" viewBox="0 0 240 158" role="img" aria-label="Daily electric load curve with peak shaved and night consumption raised">
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M28 26h-8v110h196" stroke="#142e3b" stroke-width="2"/>
+<path d="M28 26h8m-8 27h8m-8 28h8m-8 27h8m-8 28h8" stroke="#142e3b" stroke-width="1" opacity=".35"/>
+<path d="M28 118c14-2 22-10 30-18 10-11 16-24 26-28 9-4 16 4 24 6 12 3 20-14 30-22 9-7 16 2 24 8 8 6 14 18 24 26 8 7 18 12 30 16" stroke="#006f71" stroke-width="3"/>
+<path d="M28 118c14 0 22 4 30 8 10 5 16 10 26 6 9-4 16-18 24-24 12-8 20 6 30 12 9 6 16-4 24-12 8-8 14-26 24-32 8-5 18-4 30-2" stroke="#bd603e" stroke-width="2.4" stroke-dasharray="7 5"/>
+</g></svg>
+{% when 'ai' %}
+<svg class="diagram" viewBox="0 -25 240 158" role="img" aria-label="Three buildings with a battery linked to a grid tower and a price time series">
+<defs><g id="ai-b" stroke="#142e3b" stroke-width="1.5" stroke-linejoin="round">
+<path d="M0 0V-34l18-9 13 7V-2L13 5Z" fill="#fcfcf9"/>
+<path d="M0-34l13 7 18-9M13-27v32M4-25v18m6-16v18m9-20 8-4M18-19l8-4M18-12l8-4M18-5l8-4" fill="none"/></g></defs>
+<g fill="none" stroke="#142e3b" stroke-width="1.6">
+<path d="M12 44h6v-9h6v9h6" stroke="#bd603e"/><path d="M30 30v14H18" stroke="#bd603e"/>
+<path d="M12 44l9-4 9 4-9 4Z" fill="#e6f2ed" stroke="#006f71" stroke-width="1.5"/></g>
+<g fill="none" stroke="#006f71" stroke-width="2" stroke-linejoin="round">
+<path d="M30 37h28l14 8"/><path d="M58 45l40-2 38 2 26-6"/><path d="M136 45l14-8h30"/></g>
+<g fill="none" stroke="#142e3b" stroke-width="1.4">
+<path d="M196 39l10-26 12 26M199 32h16M206 13v26" stroke-linejoin="round"/>
+<path d="M206 39v14l-32 8" stroke="#bd603e"/></g>
+<use href="#ai-b" transform="translate(44 82)"/><use href="#ai-b" transform="translate(90 90) scale(1.22)"/><use href="#ai-b" transform="translate(154 82)"/>
+<g stroke="#142e3b" stroke-width="1.2" opacity=".5" fill="none"><path d="M20 26V8h52M28 8v4M42 8v6M56 8v3M70 8v7"/></g>
+<path d="M22 20c8-4 12 8 20 2s12 6 20-2" fill="none" stroke="#bd603e" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
+{% when 'windows' %}
+<svg class="diagram" viewBox="0 0 240 182" role="img" aria-label="Exploded isometric glazing layers with circulating fluid path and incoming solar rays">
+<g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<g stroke="#142e3b" stroke-width="1.6">
+<path d="M40 58l60-30 60 30-60 30Z" fill="#fcfcf9"/>
+<path d="M56 58l44-22 44 22-44 22Z" fill="#e6f2ed" opacity=".7"/>
+<path d="M74 58l26-13 26 13-26 13Z" fill="#fcfcf9"/>
+<path d="M96 52l4 6-4 6" opacity=".6"/>
+<path d="M96 52l4 6-4 6" transform="translate(-8 -4)" opacity=".6"/>
+<path d="M52 96l60-30 60 30-60 30Z" fill="#fcfcf9"/>
+<path d="M52 96v8l60 30 60-30v-8M112 134l60-30" opacity=".7"/>
+<path d="M52 104l60 30 60-30" stroke="#006f71" stroke-width="2.4"/>
+<path d="M68 98c8-6 16 6 24 0s16 6 24 0 16 6 24 0" stroke="#006f71" stroke-width="2.2"/>
+<path d="M52 134l60-30 60 30-60 30Z" fill="#fcfcf9"/>
+<path d="M68 134l44-22 44 22-44 22Z" fill="#e6f2ed" opacity=".5"/>
+<path d="M52 134v8l60 30 60-30v-8" opacity=".7"/></g>
+<g stroke="#bd603e" stroke-width="2">
+<path d="M168 30l26-8M164 44l30-4M168 58l26 4" stroke-dasharray="6 4"/>
+<path d="M160 22 186 10M160 66l26 12" stroke-dasharray="6 4"/></g>
+</g></svg>
+{% endcase %}

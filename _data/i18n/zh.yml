@@ -1,0 +1,59 @@
+prefix: /zh
+name: 苏灵奇
+other_name: Lingqi Su
+position: 助理教授
+institution: 同济大学
+department: 中德工程学院
+nav: {home: 首页, publications: 学术成果, teaching: 教学, cv: 简历}
+main_nav: 主导航
+languages: 语言
+intro: 主要从事建筑与区域能源系统的规划与运行优化研究，重点关注建筑储能配置、供冷供热管网规划与需求响应。结合数学优化与机器学习方法，研究电价机制和负荷变化对储能投资、设备扩容及运行调度的影响。
+email: 电子邮箱
+updates: 近期动态
+published: 论文发表
+accepted: 已录用
+awarded: 项目获批
+all_pubs: 全部学术成果
+beyond: 研究之外
+personal: 工作之余，我喜欢拉大提琴、看多特蒙德队的比赛，也常用 3D 打印机制作家居小物件。
+papers: 论文
+projects: 项目
+permalink: 课程链接
+courses_title: 讲授课程
+education_title: 教育经历
+education:
+  - {period: 2016–2021, title: 工学博士, place: 德国耶拿大学}
+  - {period: 2013–2015, title: 工程硕士，建筑设备与能源管理, place: 柏林应用技术大学（BHT）}
+  - {period: 2009–2013, title: 工学学士，建筑设施智能技术与建筑设备工程, place: 同济大学与柏林应用技术大学（BHT）}
+experience_title: 工作经历
+experience:
+  - {period: 2024 至今, title: 助理教授, place: 同济大学中德工程学院}
+  - {period: '2024', title: 研发经理, place: 天合集团，上海}
+  - {period: 2021–2024, title: 区域能源系统高级研发工程师, place: ENGIE，上海}
+  - {period: 2015–2017, title: 科研助理, place: 柏林应用技术大学（BHT）}
+innovations_title: 专利与软件
+innovations:
+  - 第五代区域能源系统管网拓扑与运行协同优化设计方法及系统。发明专利申请，202611313047.2，同济大学，2026 年。
+  - 第五代区域能源系统管网规划运行协同优化设计软件 V1.0。软件著作权登记号 2026SR1055662，同济大学，2026 年。
+  - 区域能源系统潜力评估相关发明专利。共同发明人，CN 111968005 B，2023 年授权。
+service_title: 学术服务
+service:
+  - MDPI 可持续城市能源系统集成建模与分析专题编辑。
+  - Applied Energy、Advanced Sustainable Systems、Computers & Operations Research 审稿人。
+  - 参与编写虚拟电厂建设与运营相关团体标准 T/ACA 2-2026。
+pub_intro: 收录期刊论文、会议论文及博士学位论文。姓名后的星号表示通讯作者或共同通讯作者。
+journal: 期刊论文
+conference: 会议论文
+thesis: 学位论文
+topics: {district: 区域能源系统, storage: 储能与需求侧灵活性, ai: 能源人工智能与电力市场, windows: 建筑围护结构与城市能源}
+corresponding: 通讯作者
+source: 原文
+code: 代码
+copy: 复制引用
+summary: 内容简介
+bibcopy: 复制 BibTeX
+citation: 引用格式
+success: 已复制
+failure: 复制失败
+author_join: '、'
+accepted_note: 2026 年 11 月录用，编入 2027 年 1 月刊。

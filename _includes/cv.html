@@ -1,0 +1,31 @@
+{% assign lang = page.lang | default: 'en' %}
+{% assign t = site.data.i18n[lang] %}
+{% assign prefix = t.prefix %}
+<div class="page-head">
+<h1>{{ t.name }}{% if t.other_name %} <span class="muted">{{ t.other_name }}</span>{% endif %}</h1>
+<p>{% if lang == 'zh' %}{{ t.institution }}{{ t.department }} · {{ t.position }}{% else %}{{ t.position }}, {{ t.department }}, {{ t.institution }}{% endif %}</p>
+</div>
+<h2 class="section-title">{{ t.education_title }}</h2>
+<ul class="timeline">
+{% for item in t.education %}
+<li><time>{{ item.period }}</time><div>{{ item.title }} · {{ item.place }}</div></li>
+{% endfor %}
+</ul>
+<h2 class="section-title">{{ t.experience_title }}</h2>
+<ul class="timeline">
+{% for item in t.experience %}
+<li><time>{{ item.period }}</time><div>{{ item.title }} · {{ item.place }}</div></li>
+{% endfor %}
+</ul>
+<h2 class="section-title">{{ t.innovations_title }}</h2>
+<ul>
+{% for item in t.innovations %}<li>{{ item }}</li>{% endfor %}
+</ul>
+<h2 class="section-title">{{ t.service_title }}</h2>
+<ul>
+{% for item in t.service %}<li>{{ item | escape }}</li>{% endfor %}
+</ul>
+<div class="cv-links">
+<p><a class="link" href="{{ prefix }}/publications/#papers">{{ t.papers }} →</a></p>
+<p><a class="link" href="{{ prefix }}/publications/#projects">{{ t.projects }} →</a></p>
+</div>

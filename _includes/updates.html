@@ -1,0 +1,59 @@
+{% assign lang = page.lang | default: 'en' %}
+{% assign t = site.data.i18n[lang] %}
+{% assign prefix = t.prefix %}
+{% capture updates %}
+{% for p in site.publications %}
+{% if p.hide_update %}{% continue %}{% endif %}
+{% if p.news_year_only %}
+{% assign d = p.date | date: "%Y0000" %}
+{% else %}
+{% assign d = p.date | date: "%Y%m%d" %}
+{% endif %}
+{{ d }}|P|{{ p.permalink }};
+{% endfor %}
+{% for g in site.data.projects %}
+{% if g.awarded %}
+{% assign ym = g.awarded | remove: "-" %}
+{% if ym.size == 4 %}{% assign ym = ym | append: "00" %}{% endif %}
+{{ ym }}00|G|{{ g.id }};
+{% endif %}
+{% endfor %}
+{% endcapture %}
+{% assign entries = updates | strip_newlines | strip | split: ";" | sort | reverse %}
+<div class="heading">
+  <h2>{{ t.updates }}</h2>
+  <span><a class="link" href="{{ prefix }}/publications/">{{ t.all_pubs }} →</a></span>
+</div>
+{% for e in entries limit: 6 %}
+{% assign parts = e | split: "|" %}
+{% if parts[1] == "P" %}
+{% assign paper = site.publications | where: "permalink", parts[2] | first %}
+{% if paper %}
+{% assign lbl = t.published %}
+{% if paper.status == 'accepted' %}{% assign lbl = t.accepted %}{% endif %}
+{% if paper.kind == 'conference' and paper.status == 'conference' %}{% assign lbl = t.conference %}{% endif %}
+<article class="entry">
+  <time>
+    {% if paper.news_year_only %}{{ paper.date | date: "%Y" }}{% else %}{{ paper.date | date: "%Y.%m" }}{% endif %}
+  </time>
+  <div>
+    <small>{% if paper.venue %}{{ lbl }} · {{ paper.venue | escape }}{% else %}{{ lbl }}{% endif %}</small>
+    <h3 lang="{{ paper.title_lang | default: 'en' }}"><a href="{{ prefix }}{{ paper.permalink }}">{{ paper.title | escape }}</a></h3>
+  </div>
+</article>
+{% endif %}
+{% endif %}
+{% if parts[1] == "G" %}
+{% assign grant = site.data.projects | where: "id", parts[2] | first %}
+{% if grant %}
+{% assign ym = grant.awarded | remove: "-" %}
+<article class="entry">
+  <time>{% if ym.size == 4 %}{{ ym }}{% else %}{{ ym | slice: 0, 4 }}.{{ ym | slice: 4, 2 }}{% endif %}</time>
+  <div>
+    <small>{{ grant[lang].label | default: t.awarded | escape }}{% if grant[lang].short %} · {{ grant[lang].short | escape }}{% endif %}</small>
+    <h3><a href="{{ prefix }}/publications/#grant-{{ grant.id }}">{{ grant[lang].title | escape }}</a></h3>
+  </div>
+</article>
+{% endif %}
+{% endif %}
+{% endfor %}

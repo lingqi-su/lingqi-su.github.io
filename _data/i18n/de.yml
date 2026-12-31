@@ -1,0 +1,59 @@
+prefix: /de
+name: Lingqi Su
+other_name: 苏灵奇
+position: Assistenzprofessor
+institution: Tongji-Universität
+department: Chinesisch-Deutsche Hochschule für Angewandte Wissenschaften
+nav: {home: Start, publications: Publikationen und Projekte, teaching: Lehre, cv: Lebenslauf}
+main_nav: Hauptmenü
+languages: Sprache
+intro: Im Mittelpunkt meiner Forschung stehen die Planung und der Betrieb von Energiesystemen in Gebäuden und Quartieren. Mit Methoden der mathematischen Optimierung und des maschinellen Lernens untersuche ich, wie Stromtarife und Lastprofile die Auslegung von Speichern, den Ausbau von Wärme- und Kältenetzen und die Laststeuerung beeinflussen.
+email: E-Mail
+updates: Aktuelles
+published: Erschienen
+accepted: Angenommen
+awarded: Förderung bewilligt
+all_pubs: Alle Publikationen
+beyond: Neben der Forschung
+personal: In meiner Freizeit spiele ich Cello, verfolge die Spiele von Borussia Dortmund und fertige kleine Alltagsgegenstände mit dem 3D-Drucker an.
+papers: Publikationen
+projects: Projekte
+permalink: Direktlink zur Lehrveranstaltung
+courses_title: Lehrveranstaltungen
+education_title: Ausbildung
+education:
+  - {period: 2016–2021, title: 'Dr.-Ing.', place: Friedrich-Schiller-Universität Jena}
+  - {period: 2013–2015, title: 'M.Eng., Gebäudetechnik und Energiemanagement', place: Berliner Hochschule für Technik}
+  - {period: 2009–2013, title: 'B.Eng., Gebäudetechnik', place: Tongji-Universität und Berliner Hochschule für Technik}
+experience_title: Beruflicher Werdegang
+experience:
+  - {period: seit 2024, title: Assistenzprofessor, place: 'Chinesisch-Deutsche Hochschule für Angewandte Wissenschaften, Tongji-Universität, Shanghai'}
+  - {period: '2024', title: R&D Manager, place: 'Trina Group, Shanghai'}
+  - {period: 2021–2024, title: Senior Research Manager, place: 'ENGIE, Shanghai'}
+  - {period: 2015–2017, title: Wissenschaftlicher Mitarbeiter, place: Berliner Hochschule für Technik}
+innovations_title: Patente und Software
+innovations:
+  - Gemeinsame Optimierung von Netztopologie und Betrieb in Wärme- und Kältenetzen der fünften Generation (5GDHC). Chinesische Patentanmeldung 202611313047.2, Tongji-Universität, 2026.
+  - Software zur Planung und Betriebsoptimierung von 5GDHC-Netzen, Version 1.0. Registrierung 2026SR1055662, Tongji-Universität, 2026.
+  - Potenzialanalyse für Quartiersenergiesysteme. Miterfinder, chinesisches Patent CN 111968005 B, 2023.
+service_title: Wissenschaftliches Engagement
+service:
+  - Mitherausgeber des MDPI-Themenschwerpunkts „Integrated Modeling and Analytics for Sustainable Urban Energy Systems“.
+  - Gutachter für Applied Energy, Advanced Sustainable Systems und Computers & Operations Research.
+  - Mitarbeit am chinesischen Verbandsstandard T/ACA 2-2026 zum Aufbau und Betrieb virtueller Kraftwerke.
+pub_intro: Zeitschriftenartikel, Konferenzbeiträge und Dissertation. Ein Sternchen kennzeichnet die für die Korrespondenz verantwortlichen Autoren.
+journal: Zeitschrift
+conference: Konferenzbeitrag
+thesis: Dissertation
+topics: {district: Quartiersenergiesysteme, storage: Energiespeicher und Flexibilität, ai: KI und Strommärkte, windows: Gebäudehüllen und urbane Energiesysteme}
+corresponding: Korrespondierender Autor
+source: Quelle
+code: Quellcode
+copy: Zitat kopieren
+summary: Kurzfassung
+bibcopy: BibTeX kopieren
+citation: Zitierweise
+success: Kopiert
+failure: Kopieren fehlgeschlagen
+author_join: ' und '
+accepted_note: Im November 2026 für die Ausgabe Januar 2027 angenommen.

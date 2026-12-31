@@ -1,0 +1,74 @@
+name: Lingqi Su
+prefix: ''
+other_name: 苏灵奇
+nav: {home: Home, publications: Publications and Projects, teaching: Teaching, cv: CV}
+main_nav: Main navigation
+languages: Languages
+email: Email
+updates: Recent updates
+published: Published
+accepted: Accepted
+awarded: Grant awarded
+all_pubs: All publications
+beyond: Beyond research
+papers: Publications
+projects: Projects
+permalink: Course link
+courses_title: Courses
+education_title: Education
+experience_title: Experience
+innovations_title: Patents and software
+service_title: Academic service
+pub_intro: Journal articles, conference papers and doctoral thesis. An asterisk denotes a corresponding or co-corresponding author.
+journal: Journal
+conference: Conference paper
+thesis: Thesis
+topics: {district: District energy systems, storage: Energy storage and flexibility, ai: Energy AI and electricity markets, windows: Building envelopes and urban energy}
+corresponding: Corresponding author
+source: Source
+code: Code
+copy: Copy citation
+summary: Summary
+bibcopy: Copy BibTeX
+citation: Citation
+success: Copied
+failure: Copy failed
+author_join: ' and '
+position: Assistant Professor
+institution: Tongji University
+department: Sino-German College of Applied Sciences
+intro: My research focuses on the planning and operation of energy systems in buildings and districts. I use mathematical optimization and machine learning to study how electricity tariffs and demand patterns influence storage sizing, the expansion of heating and cooling networks, and demand response.
+personal: In my spare time, I play the cello, follow Borussia Dortmund and design small household items for 3D printing.
+education:
+- period: 2016–2021
+  title: Dr.-Ing.
+  place: Friedrich Schiller University Jena, Germany
+- period: 2013–2015
+  title: M.Eng., Building Services Engineering and Energy Management
+  place: Berliner Hochschule für Technik, Germany
+- period: 2009–2013
+  title: B.Eng., Building Services Engineering
+  place: Tongji University and Berliner Hochschule für Technik
+experience:
+- period: 2024–present
+  title: Assistant Professor
+  place: Sino-German College of Applied Sciences, Tongji University, Shanghai
+- period: '2024'
+  title: R&D Manager
+  place: Trina Group, Shanghai
+- period: 2021–2024
+  title: Senior Research Manager
+  place: ENGIE, Shanghai
+- period: 2015–2017
+  title: Research Associate
+  place: Berliner Hochschule für Technik, Berlin
+innovations:
+- Joint optimization of network layout and operation in fifth-generation district energy systems. Chinese patent
+  application 202611313047.2, Tongji University, 2026.
+- Planning and operation software for fifth-generation district energy networks, version 1.0. Software registration
+  2026SR1055662, Tongji University, 2026.
+- District energy potential assessment. Chinese patent CN 111968005 B, co-inventor, 2023.
+service:
+- Topic editor for Integrated Modeling and Analytics for Sustainable Urban Energy Systems (MDPI)
+- Reviewer for Applied Energy, Advanced Sustainable Systems and Computers & Operations Research
+- Contributing author of T/ACA 2-2026 on virtual power plant development and operation

@@ -1,0 +1,78 @@
+---
+---
+<!DOCTYPE html>
+<html lang="{% if page.lang == 'zh' %}zh-CN{% else %}{{ page.lang | default: 'en' }}{% endif %}">
+{% assign lang = page.lang | default: 'en' %}
+{% assign t = site.data.i18n[lang] %}
+{% assign prefix = t.prefix %}
+{% assign base = page.url | remove_first: prefix %}
+{% assign heading = t.nav[page.key] | default: page.title %}
+{% assign active = page.key %}
+{% if page.key == 'home' %}{% assign heading = t.name %}{% endif %}
+{% if page.original or page.collection == 'publications' %}
+  {% assign active = 'publications' %}
+  {% assign document = site.publications | where: 'permalink', base | first %}
+  {% assign heading = document.title %}
+{% endif %}
+{% if page.url == '/404.html' %}{% assign base = '/' %}{% endif %}
+{% assign zh_url = '/zh' | append: base %}
+{% assign de_url = '/de' | append: base %}
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ heading | default: t.name | escape }}{% unless page.url == '/' or page.url == '/zh/' or page.url == '/de/' %} — {{ t.name | escape }}{% endunless %}</title>
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="alternate" hreflang="en" href="{{ base | absolute_url }}">
+<link rel="alternate" hreflang="zh" href="{{ zh_url | absolute_url }}">
+<link rel="alternate" hreflang="de" href="{{ de_url | absolute_url }}">
+<link rel="alternate" hreflang="x-default" href="{{ base | absolute_url }}">
+
+<meta name="description" content="{{ page.description | default: page.excerpt | default: t.intro | strip_html | normalize_whitespace | truncatewords: 32 | escape }}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="{% if lang == 'zh' %}zh_CN{% elsif lang == 'de' %}de_DE{% else %}en_US{% endif %}">
+<meta property="og:title" content="{{ heading | default: t.name | escape }}">
+<meta property="og:image" content="{{ '/images/profile.png' | absolute_url }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:site_name" content="{{ t.name | escape }}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 11 9 21m14 0L16 11M11 25h10' stroke='%23006f71' stroke-width='2.5' fill='none'/%3E%3Ccircle cx='16' cy='7' r='4' fill='%23006f71'/%3E%3Ccircle cx='7' cy='25' r='4' fill='%23006f71'/%3E%3Ccircle cx='25' cy='25' r='4' fill='%23006f71'/%3E%3C/svg%3E">
+{% if page.collection == 'publications' %}
+<meta name="citation_title" content="{{ page.title | escape }}">
+{% for a in page.authors %}<meta name="citation_author" content="{{ a | escape }}">
+{% endfor %}{% if page.kind == 'journal' %}<meta name="citation_journal_title" content="{{ page.venue | escape }}">
+{% elsif page.kind == 'conference' %}<meta name="citation_conference_title" content="{{ page.venue | escape }}">{% else %}<meta name="citation_dissertation_institution" content="{{ page.venue | escape }}">{% endif %}
+{% if page.volume %}<meta name="citation_volume" content="{{ page.volume | escape }}">{% endif %}
+{% if page.issue %}<meta name="citation_issue" content="{{ page.issue | escape }}">{% endif %}
+<meta name="citation_publication_date" content="{{ page.year }}">
+{% if page.doi %}<meta name="citation_doi" content="{{ page.doi }}">{% endif %}
+{% if page.pdf_url %}<meta name="citation_pdf_url" content="{{ page.pdf_url }}">{% endif %}
+{% endif %}
+<link rel="stylesheet" href="/assets/css/academic.css">
+<link rel="stylesheet" href="/assets/css/subpages.css">
+<link rel="stylesheet" href="/assets/css/languages.css">
+{% if page.key == 'publications' or active == 'teaching' %}<link rel="stylesheet" href="/assets/css/lists.css">{% endif %}
+<script src="/assets/js/publications.js" defer></script>
+</head>
+<body data-success="{{ t.success }}" data-failure="{{ t.failure }}">
+<div id="ls-home">
+<header>
+<div class="header-row header-top">
+<a class="brand" href="{{ prefix }}/" aria-label="{{ t.nav.home }}">
+<svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M16 11 9 21m14 0L16 11M11 25h10" stroke="var(--sea)" stroke-width="2.5" fill="none"/><circle cx="16" cy="7" r="4" fill="var(--sea)"/><circle cx="7" cy="25" r="4" fill="var(--sea)"/><circle cx="25" cy="25" r="4" fill="var(--sea)"/></svg><b>{{ t.name }}</b></a>
+<nav class="languages" aria-label="{{ t.languages }}">
+{% if lang == 'en' %}<span aria-current="true" lang="en">EN</span>{% else %}<a lang="en" href="{{ base }}">EN</a>{% endif %}
+{% if lang == 'zh' %}<span aria-current="true" lang="zh-CN">中文</span>{% else %}<a lang="zh-CN" href="{{ zh_url }}">中文</a>{% endif %}
+{% if lang == 'de' %}<span aria-current="true" lang="de">DE</span>{% else %}<a lang="de" href="{{ de_url }}">DE</a>{% endif %}
+</nav>
+</div>
+<nav class="main-nav" aria-label="{{ t.main_nav }}">
+<a href="{{ prefix }}/" {% if active == 'home' %}aria-current="page"{% endif %}>{{ t.nav.home }}</a>
+<a href="{{ prefix }}/publications/" {% if active == 'publications' %}aria-current="page"{% endif %}>{{ t.nav.publications }}</a>
+<a href="{{ prefix }}/teaching/" {% if active == 'teaching' %}aria-current="page"{% endif %}>{{ t.nav.teaching }}</a>
+<a href="{{ prefix }}/cv/" {% if active == 'cv' %}aria-current="page"{% endif %}>{{ t.nav.cv }}</a>
+</nav>
+</header>
+<main>{{ content }}</main>
+<footer><span>{{ t.name }} · {{ t.institution }}</span><a class="link" href="mailto:{{ site.data.profile.email }}">{{ site.data.profile.email }}</a></footer>
+</div>
+</body>
+</html>

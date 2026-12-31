@@ -1,0 +1,40 @@
+/* Flat compact list rows for projects, teaching courses, and combined publications page */
+.page-head{margin-bottom:0;border-bottom:none;padding-bottom:12px}
+.page-head.pub-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;min-width:0}
+.page-head.pub-head h1{font-size:clamp(22px,3.4vw,30px);margin:0;letter-spacing:-.02em;min-width:0;overflow-wrap:anywhere}
+.page-head.pub-head .quick-links{margin:0;font-size:14px;white-space:nowrap}
+.page-head.pub-head .quick-links a{white-space:nowrap}
+#papers,#projects{scroll-margin-top:24px}
+#papers>h2,#projects>h2{font-size:24px;line-height:1.35;color:var(--sea);margin:20px 0 8px;letter-spacing:-.01em}
+html[lang="zh-CN"] #papers>h2,html[lang="zh-CN"] #projects>h2{font-family:Georgia,'Songti SC',SimSun,serif}
+.pub-intro{margin:8px 0 0;max-width:46rem;font-size:.95rem}
+.list-rows{margin:0;padding:0}
+.list-row{border-top:1px solid #d6dfda;padding:12px 0;margin:0;scroll-margin-top:24px;min-width:0}
+.list-row:last-child{border-bottom:1px solid #d6dfda}
+.list-row h2,.list-row h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:20px;line-height:1.35;color:#142e3b;margin:0;letter-spacing:-.01em;overflow-wrap:anywhere;word-break:normal;min-width:0}
+html[lang="zh-CN"] .list-row h2,html[lang="zh-CN"] .list-row h3{font-family:Georgia,'Songti SC',SimSun,serif}
+/* Permalink: subtle, accessible chain icon */
+.list-row h2 .permalink{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;vertical-align:middle;color:var(--sea,#006f71);border-bottom:0;line-height:0}
+.list-row h2 .permalink:hover,.list-row h2 .permalink:focus-visible{color:#004e50}
+.list-row h2 .permalink:focus-visible{outline:2px solid var(--sea,#006f71);outline-offset:2px;border-radius:2px}
+.list-row h2 .permalink svg{width:15px;height:15px;opacity:.78}
+.list-row h2 .permalink:hover svg,.list-row h2 .permalink:focus-visible svg{opacity:1}
+/* Target highlight */
+.list-row:target{border-left:3px solid var(--sea,#006f71);padding-left:12px;background:var(--tint,#e6f2ed)}
+/* Course materials */
+.course .materials{list-style:none;margin:4px 0 0;padding:0;font-size:14px;color:#40545a}
+.course .materials li{margin:2px 0}
+.course .materials a{color:var(--sea,#006f71);border-bottom:1px solid #b9d6d4}
+.course .materials a:hover,.course .materials a:focus-visible{border-bottom-color:var(--sea,#006f71)}
+/* Long German titles and small screens */
+html[lang="de"] .list-row h2,html[lang="de"] .list-row h3{line-height:1.4;overflow-wrap:break-word;hyphens:auto}
+@media(max-width:545px){
+.list-row{padding:10px 0}
+.list-row h2,.list-row h3{font-size:18px}
+.course .materials{font-size:13.5px}
+}
+@media(max-width:340px){
+.page-head.pub-head{display:block}
+.page-head.pub-head .quick-links{margin-top:4px}
+.course .materials a{overflow-wrap:anywhere}
+}

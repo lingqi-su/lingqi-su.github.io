@@ -1,0 +1,112 @@
+name: maintenance
+
+on:
+  pull_request:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  maintenance:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      has_new: ${{ steps.new.outputs.has_new }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests PyYAML
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.1"
+          bundler-cache: true
+      - name: Sync publications (default branch, scheduled/manual only)
+        if: github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        run: |
+          rc=0
+          python scripts/sync.py --apply >"$RUNNER_TEMP/sync.log" 2>&1 || rc=$?
+          { echo '## Sync output'; echo '````'; cat "$RUNNER_TEMP/sync.log"; echo '````'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $rc
+      - run: python -m unittest discover -s tests
+      - run: python scripts/localize.py --check
+      - run: bundle exec jekyll build
+      - name: Check site
+        env:
+          ARGS: ${{ github.event_name == 'schedule' && '--external' || '' }}
+        run: python scripts/check_site.py $ARGS
+      - name: Collect new papers
+        id: new
+        run: |
+          mkdir -p "$RUNNER_TEMP/review"
+          git ls-files -o --exclude-standard -- '_publications/*.md' > "$RUNNER_TEMP/new_papers.txt"
+          if [ -s "$RUNNER_TEMP/new_papers.txt" ]; then
+            while IFS= read -r f; do cp "$f" "$RUNNER_TEMP/review/"; done < "$RUNNER_TEMP/new_papers.txt"
+            if [ -f "$RUNNER_TEMP/sync.log" ]; then cp "$RUNNER_TEMP/sync.log" "$RUNNER_TEMP/review/"; fi
+            echo "has_new=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_new=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Upload review artifact
+        if: steps.new.outputs.has_new == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: review-papers
+          path: ${{ runner.temp }}/review/
+          if-no-files-found: error
+
+  paper-pr:
+    needs: maintenance
+    if: >
+      needs.maintenance.outputs.has_new == 'true' &&
+      github.event_name != 'pull_request' &&
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
+      vars.ENABLE_PAPER_PRS == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      BRANCH: bot/review-new-papers-${{ github.run_id }}-${{ github.run_attempt }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: review-papers
+          path: ${{ runner.temp }}/review
+      - name: Open single review PR if none exists
+        run: |
+          git config user.name "paper-bot"
+          git config user.email "paper-bot@users.noreply.github.com"
+          if [ -n "$(gh pr list --state open --json headRefName --jq '.[] | select(.headRefName | startswith("bot/review-new-papers-")) | .headRefName')" ]; then
+            echo "Review PR already open; skipping."
+            exit 0
+          fi
+          git checkout -b "$BRANCH"
+          for file in "$RUNNER_TEMP"/review/*.md; do
+            target="_publications/$(basename "$file")"
+            if [ ! -e "$target" ]; then cp "$file" "$target"; fi
+          done
+          python -m pip install PyYAML
+          python scripts/localize.py
+          git add _publications _pages/zh/publication _pages/de/publication
+          if git diff --cached --quiet; then
+            echo "Nothing new to propose."
+            exit 0
+          fi
+          git commit -m "Add new publications for review"
+          git push origin "$BRANCH"
+          gh pr create --base "${{ github.event.repository.default_branch }}" --head "$BRANCH" \
+            --title "Review: new publications" \
+            --body "Automated review PR for newly detected papers. No auto-merge; manual review required."

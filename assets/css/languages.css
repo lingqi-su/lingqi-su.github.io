@@ -1,0 +1,47 @@
+/* Header rows, language switcher, grant lists, CJK/DE typography */
+#ls-home>header{display:grid;grid-template-columns:1fr auto auto;gap:28px;align-items:center}
+.header-top{display:contents}
+.languages{display:flex;gap:10px;white-space:nowrap;align-items:center;font-size:12.5px}
+.languages a,.languages span{padding:2px 0;color:var(--body)}
+.languages a:hover{color:var(--sea)}
+.languages span[aria-current="true"]{color:var(--sea);font-weight:700;border-bottom:2px solid var(--sea)}
+.languages span+span{margin-left:10px}
+.languages{grid-column:3;grid-row:1;flex-wrap:nowrap;border-left:1px solid var(--line);padding-left:20px}
+.main-nav{grid-column:2;grid-row:1}
+.main-nav a:not([aria-current]){border-bottom:2px solid transparent}
+.languages a{border-bottom:2px solid transparent}
+.cv-links{display:flex;gap:24px;flex-wrap:wrap;margin-top:26px}
+.entry small{margin:0 0 5px;color:var(--sea)}
+.entry h3{font-size:19px;line-height:1.35}
+.entry h3 a{color:var(--ink)}
+.entry h3 a:hover{color:var(--sea)}
+.entry time{white-space:nowrap}
+.entry div{min-width:0}
+.entry small{line-height:1.45}
+.bio+.heading{margin-top:14px}
+.paper,.entry,.course,.grant,.page-head,.timeline{overflow-wrap:anywhere}
+/* Chinese typography */
+html[lang="zh-CN"] body{font-family:'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;line-height:1.75;letter-spacing:.01em}
+html[lang="zh-CN"] h1,html[lang="zh-CN"] h2,html[lang="zh-CN"] h3,html[lang="zh-CN"] h4{font-family:Georgia,'Songti SC',SimSun,serif}
+html[lang="zh-CN"] p{letter-spacing:.02em}
+/* German typography */
+html[lang="de"] body{line-height:1.6}
+html[lang="de"] p{text-align:left}
+/* Mobile: fit 320px, German 2-row header, 12px nav */
+@media(max-width:870px){
+#ls-home>header{grid-template-columns:1fr auto;grid-template-rows:auto auto;padding:14px 0;gap:10px}
+.languages{grid-column:2;padding-left:0;border-left:0}
+.main-nav{grid-column:1 / -1;grid-row:2}
+}
+@media(max-width:545px){
+.main-nav{font-size:12px;gap:6px;justify-content:space-between}
+.entry{grid-template-columns:58px 1fr}
+.entry h3{font-size:17px}
+.bio .caption{min-height:45px}
+.languages{font-size:12px;gap:8px}
+}
+@media(max-width:340px){
+.main-nav{font-size:11.5px;gap:3px}
+.languages{gap:6px}
+.brand b{font-size:17px}
+}
